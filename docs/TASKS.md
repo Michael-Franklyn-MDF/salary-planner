@@ -26,7 +26,7 @@ v2/v2.1 history is in `docs/archive/` and git.
 
 ## Release
 
-- [ ] **R1** CI green on the `flutter` branch (first run happens on push).
+- [x] **R1** CI green on the `flutter` branch (run 47111000057).
 - [ ] ⚑ **R2** Export a backup from the currently installed app and keep it
   safe. Do not commit it.
 - [ ] ⚑ **R3** Merge `flutter` into `main`; confirm the Pages deploy.
