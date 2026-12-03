@@ -127,7 +127,9 @@ class _Dock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final shadow = [BoxShadow(color: Colors.black.withValues(alpha: 0.2), blurRadius: 24, offset: const Offset(0, 8))];
+    final shadow = [
+      BoxShadow(color: Colors.black.withValues(alpha: 0.2), blurRadius: 24, offset: const Offset(0, 8)),
+    ];
     return DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -153,7 +155,11 @@ class _Dock extends StatelessWidget {
                     label: 'Main navigation',
                     child: Container(
                       padding: const EdgeInsets.all(Space.s),
-                      decoration: BoxDecoration(color: c.dock, borderRadius: BorderRadius.circular(36), boxShadow: shadow),
+                      decoration: BoxDecoration(
+                        color: c.dock,
+                        borderRadius: BorderRadius.circular(36),
+                        boxShadow: shadow,
+                      ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -282,7 +288,9 @@ class SaveErrorBanner extends StatelessWidget {
               ),
             ),
           ),
-        Expanded(child: MediaQuery.removePadding(context: context, removeTop: error != null, child: child)),
+        Expanded(
+          child: MediaQuery.removePadding(context: context, removeTop: error != null, child: child),
+        ),
       ],
     );
   }

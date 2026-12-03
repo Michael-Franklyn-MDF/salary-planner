@@ -162,7 +162,9 @@ class DateField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final text = value == null ? placeholder : '${formatLongDate(value!)} · ${formatRelativeDate(value!, today)}';
+    final text = value == null
+        ? placeholder
+        : '${formatLongDate(value!)} · ${formatRelativeDate(value!, today)}';
     return FieldLabel(
       label,
       helper: helper,

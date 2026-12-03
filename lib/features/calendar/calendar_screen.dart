@@ -185,10 +185,12 @@ class _MonthGrid extends StatelessWidget {
                   today: formatDateKey(year, month, d) == store.today,
                   payday: formatDateKey(year, month, d) == payday,
                   hasUnpaid: due.any(
-                    (x) => x.date == formatDateKey(year, month, d) && !isPaid(state, x.kind, x.item.id, x.date),
+                    (x) =>
+                        x.date == formatDateKey(year, month, d) && !isPaid(state, x.kind, x.item.id, x.date),
                   ),
                   hasPaid: due.any(
-                    (x) => x.date == formatDateKey(year, month, d) && isPaid(state, x.kind, x.item.id, x.date),
+                    (x) =>
+                        x.date == formatDateKey(year, month, d) && isPaid(state, x.kind, x.item.id, x.date),
                   ),
                   hasSpend: spentDays.contains(formatDateKey(year, month, d)),
                   onTap: onSelect,
@@ -293,7 +295,10 @@ class _DayCell extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(3),
                 decoration: payday
-                    ? BoxDecoration(shape: BoxShape.circle, border: Border.all(color: fg, width: 1.5))
+                    ? BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: fg, width: 1.5),
+                      )
                     : null,
                 child: Text(
                   '$day',
@@ -376,11 +381,15 @@ class _Agenda extends StatelessWidget {
           ),
         ],
         const SizedBox(height: Space.l),
-        SectionHeader('Due', trailing: due.isEmpty ? null : formatMoney(sumAmounts(due.map((x) => x.item.amount)))),
+        SectionHeader(
+          'Due',
+          trailing: due.isEmpty ? null : formatMoney(sumAmounts(due.map((x) => x.item.amount))),
+        ),
         ListGroup(
           empty: Text('Nothing due on this day.', style: Styles.body.copyWith(color: c.muted)),
           children: [
-            for (final x in due) BillRow(bill: x.toBill(), today: today, paid: isPaid(state, x.kind, x.item.id, x.date)),
+            for (final x in due)
+              BillRow(bill: x.toBill(), today: today, paid: isPaid(state, x.kind, x.item.id, x.date)),
           ],
         ),
         const SizedBox(height: Space.xl),

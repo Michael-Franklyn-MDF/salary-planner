@@ -119,7 +119,13 @@ class AmountKeypad extends StatelessWidget {
 }
 
 class _Key extends StatelessWidget {
-  const _Key({required this.label, required this.height, required this.onTap, this.onLongPress, this.soft = false});
+  const _Key({
+    required this.label,
+    required this.height,
+    required this.onTap,
+    this.onLongPress,
+    this.soft = false,
+  });
   final String label;
   final double height;
   final VoidCallback onTap;
@@ -158,7 +164,10 @@ class _Key extends StatelessWidget {
             child: Center(
               child: label == '⌫'
                   ? Icon(Icons.backspace_outlined, color: c.text)
-                  : Text(label, style: Styles.key.copyWith(fontSize: soft ? 22 : 26, color: c.text)),
+                  : Text(
+                      label,
+                      style: Styles.key.copyWith(fontSize: soft ? 22 : 26, color: c.text),
+                    ),
             ),
           ),
         ),

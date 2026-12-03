@@ -8,7 +8,6 @@ import '../../domain/models.dart';
 import '../../ui/store_scope.dart';
 import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/common.dart';
-import '../../ui/widgets/fields.dart';
 import '../../ui/widgets/icons.dart';
 import 'keypad.dart';
 
@@ -53,7 +52,8 @@ class _EntryScreenState extends State<EntryScreen> {
         _date = _editing!.date;
         _note.text = _editing!.note;
       }
-    } else if (_store.draft case final draft? when draft.isIncome == widget.income && draft.editingId == null) {
+    } else if (_store.draft case final draft?
+        when draft.isIncome == widget.income && draft.editingId == null) {
       _expression = draft.expression;
       _category = categories.any((c) => c.id == draft.category) ? draft.category : _category;
       _date = draft.date ?? _date;
@@ -102,7 +102,8 @@ class _EntryScreenState extends State<EntryScreen> {
     return complete.isEmpty ? null : evaluateAmount(complete);
   }
 
-  bool get _hasOperator => RegExp('[$plus$minus$times$divide]').hasMatch(_expression.replaceFirst(RegExp('^-'), ''));
+  bool get _hasOperator =>
+      RegExp('[$plus$minus$times$divide]').hasMatch(_expression.replaceFirst(RegExp('^-'), ''));
 
   void _save() {
     final amount = _value;
@@ -193,9 +194,7 @@ class _EntryScreenState extends State<EntryScreen> {
     if (widget.editId != null && _editing == null) {
       return PageFrame(
         title: 'Expense not found',
-        children: [
-          Text('It may have been deleted.', style: Styles.body.copyWith(color: c.muted)),
-        ],
+        children: [Text('It may have been deleted.', style: Styles.body.copyWith(color: c.muted))],
       );
     }
 
@@ -240,7 +239,9 @@ class _EntryScreenState extends State<EntryScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: Space.s),
                         child: Row(
                           children: [
-                            Expanded(child: Semantics(header: true, child: Text(title, style: Styles.headline))),
+                            Expanded(
+                              child: Semantics(header: true, child: Text(title, style: Styles.headline)),
+                            ),
                             if (_restoredDraft)
                               ActionChip(
                                 avatar: const Icon(Icons.close_rounded, size: 16),
@@ -387,11 +388,7 @@ class _CategoryChips extends StatelessWidget {
             for (final cat in categories) ...[
               ChoiceChip(
                 showCheckmark: false,
-                avatar: Icon(
-                  iconForCategory(cat),
-                  size: 18,
-                  color: cat.id == selected ? c.onAccent : c.text,
-                ),
+                avatar: Icon(iconForCategory(cat), size: 18, color: cat.id == selected ? c.onAccent : c.text),
                 label: Text(cat.name),
                 labelStyle: Styles.label.copyWith(color: cat.id == selected ? c.onAccent : c.text),
                 selected: cat.id == selected,
@@ -412,7 +409,12 @@ class _CategoryChips extends StatelessWidget {
 }
 
 class _DateChip extends StatelessWidget {
-  const _DateChip({required this.date, required this.today, required this.firstDate, required this.onChanged});
+  const _DateChip({
+    required this.date,
+    required this.today,
+    required this.firstDate,
+    required this.onChanged,
+  });
   final String date;
   final String today;
   final String firstDate;

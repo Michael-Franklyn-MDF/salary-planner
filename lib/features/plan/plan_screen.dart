@@ -57,7 +57,10 @@ class _PlanScreenState extends State<PlanScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Pay: ${formatMoney(cycle.expectedIncome)} · ${cycle.frequency.label}', style: Styles.bodyStrong),
+                            Text(
+                              'Pay: ${formatMoney(cycle.expectedIncome)} · ${cycle.frequency.label}',
+                              style: Styles.bodyStrong,
+                            ),
                             Text(
                               'Next payday ${formatShortDate(cycle.nextPayday)}',
                               style: Styles.small.copyWith(color: c.muted),
@@ -76,7 +79,11 @@ class _PlanScreenState extends State<PlanScreen> {
                   for (final k in DueKind.values)
                     ButtonSegment(
                       value: k,
-                      label: Text('${_tabLabel(k)} ${_count(state, k)}', maxLines: 1, overflow: TextOverflow.fade),
+                      label: Text(
+                        '${_tabLabel(k)} ${_count(state, k)}',
+                        maxLines: 1,
+                        overflow: TextOverflow.fade,
+                      ),
                     ),
                 ],
                 selected: {_kind},

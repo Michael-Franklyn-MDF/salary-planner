@@ -115,15 +115,14 @@ abstract final class Radii {
 const motionFast = Duration(milliseconds: 150);
 const motionBase = Duration(milliseconds: 250);
 
-TextStyle inter(double size, FontWeight weight, {double height = 1.4, double letterSpacing = 0}) =>
-    TextStyle(
-      fontFamily: 'Inter',
-      fontSize: size,
-      fontWeight: weight,
-      fontVariations: [FontVariation.weight(weight.value.toDouble())],
-      height: height,
-      letterSpacing: letterSpacing,
-    );
+TextStyle inter(double size, FontWeight weight, {double height = 1.4, double letterSpacing = 0}) => TextStyle(
+  fontFamily: 'Inter',
+  fontSize: size,
+  fontWeight: weight,
+  fontVariations: [FontVariation.weight(weight.value.toDouble())],
+  height: height,
+  letterSpacing: letterSpacing,
+);
 
 TextStyle lora(double size, {double letterSpacing = 0}) => TextStyle(
   fontFamily: 'Lora',

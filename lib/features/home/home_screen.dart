@@ -62,7 +62,15 @@ class HomeScreen extends StatelessWidget {
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(child: Column(children: [summary, const SizedBox(height: Space.xxl), upcoming])),
+                          Expanded(
+                            child: Column(
+                              children: [
+                                summary,
+                                const SizedBox(height: Space.xxl),
+                                upcoming,
+                              ],
+                            ),
+                          ),
                           const SizedBox(width: 40),
                           Expanded(child: todayList),
                         ],
@@ -157,7 +165,10 @@ class _AllowanceCard extends StatelessWidget {
             ),
             if (message != null) ...[
               const SizedBox(height: Space.s),
-              Text(message, style: Styles.small.copyWith(color: c.danger, fontWeight: FontWeight.w600)),
+              Text(
+                message,
+                style: Styles.small.copyWith(color: c.danger, fontWeight: FontWeight.w600),
+              ),
             ],
           ],
         ),
@@ -249,13 +260,21 @@ class _Today extends StatelessWidget {
           EmptyState(
             title: 'Nothing spent yet today',
             message: 'Record purchases as you go and your allowance stays accurate.',
-            action: OutlinedButton(onPressed: () => context.push('/entry'), child: const Text('Add an expense')),
+            action: OutlinedButton(
+              onPressed: () => context.push('/entry'),
+              child: const Text('Add an expense'),
+            ),
           )
         else
-          ListGroup(children: [for (final x in entries) SpendRow(entry: x, state: state, today: today)]),
+          ListGroup(
+            children: [for (final x in entries) SpendRow(entry: x, state: state, today: today)],
+          ),
         Align(
           alignment: AlignmentDirectional.centerStart,
-          child: TextButton(onPressed: () => context.push('/activity'), child: const Text('View all activity')),
+          child: TextButton(
+            onPressed: () => context.push('/activity'),
+            child: const Text('View all activity'),
+          ),
         ),
       ],
     );
@@ -263,7 +282,13 @@ class _Today extends StatelessWidget {
 }
 
 class SpendRow extends StatelessWidget {
-  const SpendRow({super.key, required this.entry, required this.state, required this.today, this.showDate = false});
+  const SpendRow({
+    super.key,
+    required this.entry,
+    required this.state,
+    required this.today,
+    this.showDate = false,
+  });
   final DailySpend entry;
   final AppState state;
   final String today;

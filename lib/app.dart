@@ -38,9 +38,18 @@ GoRouter buildRouter(AppStore store, {String? initialLocation}) => GoRouter(
     ShellRoute(
       builder: (context, state, child) => AppShell(location: state.uri.path, child: child),
       routes: [
-        GoRoute(path: '/home', pageBuilder: (_, _) => const NoTransitionPage(child: HomeScreen())),
-        GoRoute(path: '/calendar', pageBuilder: (_, _) => const NoTransitionPage(child: CalendarScreen())),
-        GoRoute(path: '/plan', pageBuilder: (_, _) => const NoTransitionPage(child: PlanScreen())),
+        GoRoute(
+          path: '/home',
+          pageBuilder: (_, _) => const NoTransitionPage(child: HomeScreen()),
+        ),
+        GoRoute(
+          path: '/calendar',
+          pageBuilder: (_, _) => const NoTransitionPage(child: CalendarScreen()),
+        ),
+        GoRoute(
+          path: '/plan',
+          pageBuilder: (_, _) => const NoTransitionPage(child: PlanScreen()),
+        ),
       ],
     ),
     GoRoute(

@@ -29,7 +29,8 @@ class _BillDetails extends StatelessWidget {
     final overdue = !paid && bill.date.compareTo(store.today) < 0;
     final item = _findItem(store.state, bill);
     final cycle = store.state.cycle;
-    final reserved = cycle != null && cycle.reserveBills && store.allowanceToday.bills.any((b) => b.key == bill.key);
+    final reserved =
+        cycle != null && cycle.reserveBills && store.allowanceToday.bills.any((b) => b.key == bill.key);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -44,7 +45,9 @@ class _BillDetails extends StatelessWidget {
               detail: '${formatLongDate(bill.date)} · ${formatRelativeDate(bill.date, store.today)}',
             ),
             RowTile(
-              icon: paid ? Icons.check_circle_rounded : (overdue ? Icons.error_outline_rounded : Icons.schedule_rounded),
+              icon: paid
+                  ? Icons.check_circle_rounded
+                  : (overdue ? Icons.error_outline_rounded : Icons.schedule_rounded),
               title: paid ? 'Paid' : (overdue ? 'Overdue' : 'Not paid yet'),
               detail: paid
                   ? 'Recorded as paid.'
@@ -52,7 +55,8 @@ class _BillDetails extends StatelessWidget {
                   ? 'Set aside from your money until payday.'
                   : 'Not set aside from your allowance.',
             ),
-            if (item != null && item.note.isNotEmpty) RowTile(icon: Icons.notes_rounded, title: 'Note', detail: item.note),
+            if (item != null && item.note.isNotEmpty)
+              RowTile(icon: Icons.notes_rounded, title: 'Note', detail: item.note),
           ],
         ),
         const SizedBox(height: Space.xl),
@@ -85,7 +89,10 @@ class _BillDetails extends StatelessWidget {
               Navigator.pop(context);
               showPlanItemSheet(hostContext, kind: item.kind, item: item);
             },
-            child: Text('Edit ${labelForKind(bill.kind).toLowerCase()} item', style: Styles.label.copyWith(color: c.text)),
+            child: Text(
+              'Edit ${labelForKind(bill.kind).toLowerCase()} item',
+              style: Styles.label.copyWith(color: c.text),
+            ),
           ),
         ],
       ],

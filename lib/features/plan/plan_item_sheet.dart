@@ -86,7 +86,8 @@ class _PlanItemFormState extends State<_PlanItemForm> {
     return v == null || v <= 0 ? 'Enter an amount greater than zero.' : null;
   }
 
-  String? get _dateError => _submitted && widget.kind == DueKind.oneOff && _date == null ? 'Choose a due date.' : null;
+  String? get _dateError =>
+      _submitted && widget.kind == DueKind.oneOff && _date == null ? 'Choose a due date.' : null;
 
   void _save() {
     setState(() => _submitted = true);
@@ -99,7 +100,14 @@ class _PlanItemFormState extends State<_PlanItemForm> {
     final item = switch (widget.kind) {
       DueKind.recurring => RecurringExpense(id: id, name: name, amount: amount, dayOfMonth: _day, note: note),
       DueKind.oneOff => OneOffCost(id: id, name: name, amount: amount, date: _date, note: note),
-      DueKind.debt => Debt(id: id, name: name, amount: amount, dayOfMonth: _day, endDate: _endDate, note: note),
+      DueKind.debt => Debt(
+        id: id,
+        name: name,
+        amount: amount,
+        dayOfMonth: _day,
+        endDate: _endDate,
+        note: note,
+      ),
     };
     store.savePlanItem(item);
     Navigator.pop(context);
@@ -117,7 +125,11 @@ class _PlanItemFormState extends State<_PlanItemForm> {
     if (!ok || !mounted || !widget.hostContext.mounted) return;
     final before = context.storeRead.deletePlanItem(item);
     Navigator.pop(context);
-    showMessage(widget.hostContext, '${item.name} deleted', onUndo: () => widget.hostContext.storeRead.restore(before));
+    showMessage(
+      widget.hostContext,
+      '${item.name} deleted',
+      onUndo: () => widget.hostContext.storeRead.restore(before),
+    );
   }
 
   @override

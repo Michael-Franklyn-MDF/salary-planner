@@ -9,7 +9,8 @@ class StoreScope extends InheritedNotifier<AppStore> {
   static AppStore watch(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<StoreScope>()!.notifier!;
 
-  static AppStore read(BuildContext context) => context.getInheritedWidgetOfExactType<StoreScope>()!.notifier!;
+  static AppStore read(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<StoreScope>()!.notifier!;
 }
 
 extension StoreContext on BuildContext {

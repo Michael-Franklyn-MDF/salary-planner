@@ -22,7 +22,9 @@ class MoneyText extends StatelessWidget {
       softWrap: false,
       style: (style ?? Styles.display).copyWith(color: color ?? context.colors.text),
     );
-    return fit ? FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: text) : text;
+    return fit
+        ? FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: text)
+        : text;
   }
 }
 
