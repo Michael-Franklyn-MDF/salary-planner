@@ -190,6 +190,7 @@ class _EntryScreenState extends State<EntryScreen> {
     final value = _value;
     final firstDate = widget.income && cycle != null ? cycle.start : '2000-01-01';
     final dirtyEdit = _isEdit && _signature != _initialSignature;
+    final wide = context.isWide;
 
     if (widget.editId != null && _editing == null) {
       return PageFrame(
@@ -221,111 +222,122 @@ class _EntryScreenState extends State<EntryScreen> {
                   slivers: [
                     SliverFillRemaining(
                       hasScrollBody: false,
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(Space.l, Space.xs, Space.l, Space.l),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Row(
+                      // Desktop: a form of comfortable height, centred in the
+                      // pane, rather than stretched down a tall window.
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(maxHeight: wide ? 680 : double.infinity),
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(Space.l, Space.xs, Space.l, Space.l),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                BackLink(label: 'Cancel', onPressed: _onBack),
-                                const Spacer(),
-                                if (_isEdit)
-                                  IconButton(
-                                    tooltip: 'Delete expense',
-                                    color: c.danger,
-                                    onPressed: _delete,
-                                    icon: const Icon(Icons.delete_outline_rounded),
-                                  ),
-                              ],
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: Space.s),
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: Semantics(
-                                      header: true,
-                                      child: Text(title, style: Styles.headline),
-                                    ),
-                                  ),
-                                  if (_restoredDraft)
-                                    ActionChip(
-                                      avatar: const Icon(Icons.close_rounded, size: 16),
-                                      label: const Text('Clear draft'),
-                                      onPressed: _clearDraft,
-                                    ),
-                                ],
-                              ),
-                            ),
-                            Expanded(
-                              child: Center(
-                                child: _AmountDisplay(
-                                  value: value,
-                                  expression: _hasOperator ? _expression : null,
-                                  error: _error,
-                                  color: widget.income ? c.text : null,
+                                Row(
+                                  children: [
+                                    BackLink(label: 'Cancel', onPressed: _onBack),
+                                    const Spacer(),
+                                    if (_isEdit)
+                                      IconButton(
+                                        tooltip: 'Delete expense',
+                                        color: c.danger,
+                                        onPressed: _delete,
+                                        icon: const Icon(Icons.delete_outline_rounded),
+                                      ),
+                                  ],
                                 ),
-                              ),
-                            ),
-                            if (!widget.income) ...[
-                              _CategoryChips(
-                                categories: store.state.categories,
-                                selected: _category,
-                                onSelected: (id) {
-                                  setState(() => _category = id);
-                                  _persistDraft();
-                                },
-                              ),
-                              const SizedBox(height: Space.s),
-                            ],
-                            Row(
-                              children: [
-                                _DateChip(
-                                  date: _date,
-                                  today: store.today,
-                                  firstDate: firstDate,
-                                  onChanged: (d) {
-                                    setState(() => _date = d);
-                                    _persistDraft();
-                                  },
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: Space.s),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: wide && ToolbarTitle.of(context) == title
+                                            ? const SizedBox.shrink()
+                                            : Semantics(
+                                                header: true,
+                                                child: Text(title, style: Styles.headline),
+                                              ),
+                                      ),
+                                      if (_restoredDraft)
+                                        ActionChip(
+                                          avatar: const Icon(Icons.close_rounded, size: 16),
+                                          label: const Text('Clear draft'),
+                                          onPressed: _clearDraft,
+                                        ),
+                                    ],
+                                  ),
                                 ),
-                                const SizedBox(width: Space.s),
                                 Expanded(
-                                  child: TextField(
-                                    controller: _note,
-                                    maxLength: 120,
-                                    textCapitalization: TextCapitalization.sentences,
-                                    style: Styles.body,
-                                    decoration: InputDecoration(
-                                      isDense: true,
-                                      counterText: '',
-                                      hintText: widget.income
-                                          ? 'Where it came from (optional)'
-                                          : 'Note (optional)',
-                                      contentPadding: const EdgeInsets.symmetric(
-                                        horizontal: Space.l,
-                                        vertical: 13,
+                                  child: Center(
+                                    child: _AmountDisplay(
+                                      value: value,
+                                      expression: _hasOperator ? _expression : null,
+                                      error: _error,
+                                      color: widget.income ? c.text : null,
+                                    ),
+                                  ),
+                                ),
+                                if (!widget.income) ...[
+                                  _CategoryChips(
+                                    categories: store.state.categories,
+                                    selected: _category,
+                                    onSelected: (id) {
+                                      setState(() => _category = id);
+                                      _persistDraft();
+                                    },
+                                  ),
+                                  const SizedBox(height: Space.s),
+                                ],
+                                Row(
+                                  children: [
+                                    _DateChip(
+                                      date: _date,
+                                      today: store.today,
+                                      firstDate: firstDate,
+                                      onChanged: (d) {
+                                        setState(() => _date = d);
+                                        _persistDraft();
+                                      },
+                                    ),
+                                    const SizedBox(width: Space.s),
+                                    Expanded(
+                                      child: TextField(
+                                        controller: _note,
+                                        maxLength: 120,
+                                        textCapitalization: TextCapitalization.sentences,
+                                        style: Styles.body,
+                                        decoration: InputDecoration(
+                                          isDense: true,
+                                          counterText: '',
+                                          hintText: widget.income
+                                              ? 'Where it came from (optional)'
+                                              : 'Note (optional)',
+                                          contentPadding: const EdgeInsets.symmetric(
+                                            horizontal: Space.l,
+                                            vertical: 13,
+                                          ),
+                                        ),
+                                        onSubmitted: (_) => _keypadFocus.requestFocus(),
                                       ),
                                     ),
-                                    onSubmitted: (_) => _keypadFocus.requestFocus(),
+                                  ],
+                                ),
+                                const SizedBox(height: Space.m),
+                                SizedBox(
+                                  height: (MediaQuery.sizeOf(context).height * 0.42).clamp(236.0, 352.0),
+                                  child: AmountKeypad(onKey: _onKey),
+                                ),
+                                const SizedBox(height: Space.m),
+                                FilledButton(
+                                  onPressed: _save,
+                                  child: Text(
+                                    widget.income
+                                        ? 'Record income'
+                                        : (_isEdit ? 'Save changes' : 'Add expense'),
                                   ),
                                 ),
                               ],
                             ),
-                            const SizedBox(height: Space.m),
-                            SizedBox(
-                              height: (MediaQuery.sizeOf(context).height * 0.42).clamp(236.0, 352.0),
-                              child: AmountKeypad(onKey: _onKey),
-                            ),
-                            const SizedBox(height: Space.m),
-                            FilledButton(
-                              onPressed: _save,
-                              child: Text(
-                                widget.income ? 'Record income' : (_isEdit ? 'Save changes' : 'Add expense'),
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
                       ),
                     ),

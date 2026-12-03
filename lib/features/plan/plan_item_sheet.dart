@@ -168,7 +168,7 @@ class _PlanItemFormState extends State<_PlanItemForm> {
               initialValue: _day?.toString() ?? '',
               isExpanded: true,
               menuMaxHeight: 360,
-              borderRadius: BorderRadius.circular(Radii.soft),
+              borderRadius: BorderRadius.circular(context.softRadius),
               items: [
                 const DropdownMenuItem(value: '', child: Text('Not set (won’t be set aside)')),
                 for (var d = 1; d <= 31; d++) DropdownMenuItem(value: '$d', child: Text(ordinal(d))),

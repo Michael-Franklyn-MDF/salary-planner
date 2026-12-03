@@ -6,6 +6,7 @@ import 'package:obol/data/prefs.dart';
 import 'package:obol/data/storage.dart';
 import 'package:obol/domain/cycle.dart';
 import 'package:obol/domain/models.dart';
+import 'package:obol/ui/theme/tokens.dart';
 
 const today = '2026-11-10';
 
@@ -232,12 +233,136 @@ void main() {
     });
   }
 
-  testWidgets('wide screens use a navigation rail', (tester) async {
+  testWidgets('wide screens use a sidebar and toolbar', (tester) async {
     await pumpApp(tester, newStore(), size: const Size(1280, 800));
-    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.byKey(const ValueKey('sidebar')), findsOneWidget);
+    expect(find.byKey(const ValueKey('toolbar')), findsOneWidget);
     expect(find.text('Record income'), findsWidgets);
+    expect(find.text('Add expense'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('the sidebar navigates between sections', (tester) async {
+    await pumpApp(tester, newStore(), size: const Size(1280, 800));
+    await tester.tap(
+      find.descendant(of: find.byKey(const ValueKey('sidebar')), matching: find.text('Calendar')),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('toolbar')), matching: find.text('Calendar')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('phones keep the dock and have no sidebar', (tester) async {
+    await pumpApp(tester, newStore());
+    expect(find.byKey(const ValueKey('sidebar')), findsNothing);
+    expect(find.bySemanticsLabel('Main navigation'), findsOneWidget);
+  });
+
+  testWidgets('on wide screens settings opens inside the window', (tester) async {
+    await pumpApp(tester, newStore(), size: const Size(1280, 800));
+    final sidebar = find.byKey(const ValueKey('sidebar'));
+    await tester.tap(find.descendant(of: sidebar, matching: find.text('Settings')));
+    await tester.pumpAndSettle();
+    expect(sidebar, findsOneWidget);
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('toolbar')), matching: find.text('Settings')),
+      findsOneWidget,
+    );
+    await tester.tap(find.descendant(of: sidebar, matching: find.text('Plan')));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('toolbar')), matching: find.text('Plan')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('on wide screens the toolbar opens Add expense inside the window', (tester) async {
+    await pumpApp(tester, newStore(), size: const Size(1280, 800));
+    await tester.tap(
+      find.descendant(of: find.byKey(const ValueKey('toolbar')), matching: find.text('Add expense')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('sidebar')), findsOneWidget);
+    expect(find.text('Cancel'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('toolbar')), matching: find.text('Home')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('on wide screens sheets open as dialogs', (tester) async {
+    await pumpApp(tester, newStore(), size: const Size(1280, 800), location: '/plan');
+    await tester.tap(find.textContaining('Add recurring'));
+    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    // The sidebar is blocked under the dialog: a click dismisses the dialog
+    // and does not navigate away underneath it.
+    await tester.tap(
+      find.descendant(of: find.byKey(const ValueKey('sidebar')), matching: find.text('Home')),
+      warnIfMissed: false,
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsNothing);
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('toolbar')), matching: find.text('Plan')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('on wide screens a page does not repeat the toolbar title', (tester) async {
+    await pumpApp(tester, newStore(), size: const Size(1280, 800), location: '/settings');
+    // Once in the sidebar and once in the toolbar; no page heading.
+    expect(find.text('Settings'), findsNWidgets(2));
+    expect(find.text('Make it yours'.toUpperCase()), findsNothing);
+  });
+
+  testWidgets('on wide screens Add expense stays compact on a tall window', (tester) async {
+    await pumpApp(tester, newStore(), size: const Size(1440, 1200), location: '/entry');
+    final cancel = tester.getRect(find.text('Cancel'));
+    final save = tester.getRect(find.widgetWithText(FilledButton, 'Add expense'));
+    expect(save.bottom - cancel.top, lessThanOrEqualTo(700));
+    // Centred in the pane below the toolbar, not pinned to the top.
+    expect(cancel.top, greaterThan(150));
+  });
+
+  testWidgets('on wide screens the plan switch is compact', (tester) async {
+    await pumpApp(tester, newStore(), size: const Size(1280, 800), location: '/plan');
+    final rect = tester.getRect(find.byType(SegmentedButton<DueKind>));
+    expect(rect.height, lessThanOrEqualTo(36));
+    expect(rect.width, lessThan(Space.content));
+  });
+
+  for (final location in [
+    '/home',
+    '/calendar',
+    '/plan',
+    '/entry',
+    '/settings',
+    '/settings/cycle',
+    '/settings/categories',
+    '/settings/data',
+    '/settings/help',
+    '/activity',
+  ]) {
+    testWidgets('$location has no overflow at the widest desktop size', (tester) async {
+      await pumpApp(tester, newStore(), size: const Size(1440, 900), location: location);
+      expect(find.byKey(const ValueKey('sidebar')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  for (final location in ['/home', '/calendar', '/plan', '/entry', '/settings', '/settings/cycle']) {
+    testWidgets('$location has no overflow at the narrowest wide width', (tester) async {
+      await pumpApp(tester, newStore(), size: const Size(840, 640), location: location);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('a failed save shows a banner with retry', (tester) async {
     final memory = MemoryStore();

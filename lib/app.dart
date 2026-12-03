@@ -22,65 +22,67 @@ import 'ui/theme/app_theme.dart';
 
 const _tabs = {'/home', '/calendar', '/plan'};
 
-GoRouter buildRouter(AppStore store, {String? initialLocation}) => GoRouter(
-  initialLocation: initialLocation ?? (store.hasCycle ? '/home' : '/welcome'),
-  refreshListenable: store.cycleStatus,
-  redirect: (context, state) {
-    final path = state.uri.path;
-    if (!store.hasCycle && (_tabs.contains(path) || path == '/payday')) return '/welcome';
-    if (store.hasCycle && path == '/welcome') return '/home';
-    return null;
-  },
-  routes: [
-    GoRoute(path: '/', redirect: (_, _) => store.hasCycle ? '/home' : '/welcome'),
-    GoRoute(path: '/welcome', builder: (_, _) => const WelcomeScreen()),
-    GoRoute(path: '/setup', builder: (_, _) => const SetupFlow()),
-    ShellRoute(
-      builder: (context, state, child) => AppShell(location: state.uri.path, child: child),
+GoRouter buildRouter(AppStore store, {String? initialLocation, List<NavigatorObserver>? observers}) =>
+    GoRouter(
+      observers: observers,
+      initialLocation: initialLocation ?? (store.hasCycle ? '/home' : '/welcome'),
+      refreshListenable: store.cycleStatus,
+      redirect: (context, state) {
+        final path = state.uri.path;
+        if (!store.hasCycle && (_tabs.contains(path) || path == '/payday')) return '/welcome';
+        if (store.hasCycle && path == '/welcome') return '/home';
+        return null;
+      },
       routes: [
-        GoRoute(
-          path: '/home',
-          pageBuilder: (_, _) => const NoTransitionPage(child: HomeScreen()),
+        GoRoute(path: '/', redirect: (_, _) => store.hasCycle ? '/home' : '/welcome'),
+        GoRoute(path: '/welcome', builder: (_, _) => const WelcomeScreen()),
+        GoRoute(path: '/setup', builder: (_, _) => const SetupFlow()),
+        ShellRoute(
+          builder: (context, state, child) => AppShell(location: state.uri.path, child: child),
+          routes: [
+            GoRoute(
+              path: '/home',
+              pageBuilder: (_, _) => const NoTransitionPage(child: HomeScreen()),
+            ),
+            GoRoute(
+              path: '/calendar',
+              pageBuilder: (_, _) => const NoTransitionPage(child: CalendarScreen()),
+            ),
+            GoRoute(
+              path: '/plan',
+              pageBuilder: (_, _) => const NoTransitionPage(child: PlanScreen()),
+            ),
+          ],
         ),
         GoRoute(
-          path: '/calendar',
-          pageBuilder: (_, _) => const NoTransitionPage(child: CalendarScreen()),
+          path: '/entry',
+          pageBuilder: (context, state) => MaterialPage(
+            fullscreenDialog: true,
+            child: EntryScreen(
+              income: state.uri.queryParameters['kind'] == 'income',
+              editId: state.uri.queryParameters['id'],
+            ),
+          ),
         ),
+        GoRoute(path: '/activity', builder: (_, _) => const ActivityScreen()),
+        GoRoute(path: '/payday', builder: (_, _) => const PaydayScreen()),
         GoRoute(
-          path: '/plan',
-          pageBuilder: (_, _) => const NoTransitionPage(child: PlanScreen()),
+          path: '/settings',
+          builder: (_, _) => const SettingsScreen(),
+          routes: [
+            GoRoute(path: 'cycle', builder: (_, _) => const CycleScreen()),
+            GoRoute(path: 'categories', builder: (_, _) => const CategoriesScreen()),
+            GoRoute(path: 'data', builder: (_, _) => const DataScreen()),
+            GoRoute(path: 'help', builder: (_, _) => const HelpScreen()),
+            GoRoute(
+              path: 'legal/:doc',
+              builder: (_, state) => LegalScreen(privacy: state.pathParameters['doc'] == 'privacy'),
+            ),
+          ],
         ),
       ],
-    ),
-    GoRoute(
-      path: '/entry',
-      pageBuilder: (context, state) => MaterialPage(
-        fullscreenDialog: true,
-        child: EntryScreen(
-          income: state.uri.queryParameters['kind'] == 'income',
-          editId: state.uri.queryParameters['id'],
-        ),
-      ),
-    ),
-    GoRoute(path: '/activity', builder: (_, _) => const ActivityScreen()),
-    GoRoute(path: '/payday', builder: (_, _) => const PaydayScreen()),
-    GoRoute(
-      path: '/settings',
-      builder: (_, _) => const SettingsScreen(),
-      routes: [
-        GoRoute(path: 'cycle', builder: (_, _) => const CycleScreen()),
-        GoRoute(path: 'categories', builder: (_, _) => const CategoriesScreen()),
-        GoRoute(path: 'data', builder: (_, _) => const DataScreen()),
-        GoRoute(path: 'help', builder: (_, _) => const HelpScreen()),
-        GoRoute(
-          path: 'legal/:doc',
-          builder: (_, state) => LegalScreen(privacy: state.pathParameters['doc'] == 'privacy'),
-        ),
-      ],
-    ),
-  ],
-  errorBuilder: (context, state) => const NotFoundScreen(),
-);
+      errorBuilder: (context, state) => const NotFoundScreen(),
+    );
 
 class ObolApp extends StatefulWidget {
   const ObolApp({super.key, required this.store, this.initialLocation});
@@ -92,11 +94,17 @@ class ObolApp extends StatefulWidget {
 }
 
 class _ObolAppState extends State<ObolApp> {
-  late final GoRouter _router = buildRouter(widget.store, initialLocation: widget.initialLocation);
+  final _modals = ModalRouteTracker();
+  late final GoRouter _router = buildRouter(
+    widget.store,
+    initialLocation: widget.initialLocation,
+    observers: [_modals],
+  );
 
   @override
   void dispose() {
     _router.dispose();
+    _modals.dispose();
     super.dispose();
   }
 
@@ -116,7 +124,9 @@ class _ObolAppState extends State<ObolApp> {
           ThemePreference.dark => ThemeMode.dark,
         },
         routerConfig: _router,
-        builder: (context, child) => SaveErrorBanner(child: child!),
+        builder: (context, child) => SaveErrorBanner(
+          child: DesktopFrame(router: _router, modals: _modals, child: child!),
+        ),
       ),
     ),
   );

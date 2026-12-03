@@ -67,11 +67,47 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
-      # No keystore in CI: the APK is debug-signed, for testing only.
+      # Release signing from repository secrets, on pushes and manual runs
+      # only: pull requests never see the key. Without the secrets the APKs
+      # are debug-signed and will not install over a release-signed copy.
+      - name: Set up release signing
+        id: signing
+        if: github.event_name != 'pull_request'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::warning::Signing secrets not set; building with the debug key."
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/obol-release.jks"
+          {
+            printf 'storeFile=%s\n' "$RUNNER_TEMP/obol-release.jks"
+            printf 'keyAlias=obol\n'
+            printf 'storePassword=%s\n' "$KEYSTORE_PASSWORD"
+            printf 'keyPassword=%s\n' "$KEYSTORE_PASSWORD"
+          } > android/key.properties
+          echo "signed=true" >> "$GITHUB_OUTPUT"
       - run: flutter build apk --release --split-per-abi
+      - name: Check the APKs carry the release certificate
+        if: steps.signing.outputs.signed == 'true'
+        env:
+          # SHA-256 of the Obol release certificate (public, not a secret).
+          EXPECTED: 3b17e1800152ffa83495eab961c65d347e8503656497066416922bb558ecd9b3
+        run: |
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          for apk in build/app/outputs/flutter-apk/*.apk; do
+            digest=$("$apksigner" verify --print-certs "$apk" | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)
+            echo "$(basename "$apk"): $digest"
+            [ "$digest" = "$EXPECTED" ] || { echo "::error::$apk is not signed with the release key"; exit 1; }
+          done
+      - name: Remove signing files
+        if: always()
+        run: rm -f "$RUNNER_TEMP/obol-release.jks" android/key.properties
       - uses: actions/upload-artifact@v4
         with:
-          name: obol-android-apks
+          name: ${{ steps.signing.outputs.signed == 'true' && 'obol-android-apks-release-signed' || 'obol-android-apks-debug-signed' }}
           path: build/app/outputs/flutter-apk/*.apk
           retention-days: 14
 

@@ -37,11 +37,14 @@ class _PlanScreenState extends State<PlanScreen> {
 
     return SafeArea(
       bottom: false,
-      child: Center(
+      child: Align(
+        alignment: context.isWide ? AlignmentDirectional.topStart : AlignmentDirectional.topCenter,
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: Space.content + 80),
           child: ListView(
-            padding: EdgeInsets.fromLTRB(Space.xl, Space.xl, Space.xl, context.isWide ? 40 : dockClearance),
+            padding: context.isWide
+                ? const EdgeInsets.fromLTRB(Space.xxl, Space.xl, Space.xxl, 40)
+                : const EdgeInsets.fromLTRB(Space.xl, Space.xl, Space.xl, dockClearance),
             children: [
               const PageTitle(eyebrow: 'Plan', title: 'A plan for your pay'),
               const SizedBox(height: Space.xl),
@@ -73,21 +76,30 @@ class _PlanScreenState extends State<PlanScreen> {
                   ),
                 ),
               const SizedBox(height: Space.xl),
-              SegmentedButton<DueKind>(
-                showSelectedIcon: false,
-                segments: [
-                  for (final k in DueKind.values)
-                    ButtonSegment(
-                      value: k,
-                      label: Text(
-                        '${_tabLabel(k)} ${_count(state, k)}',
-                        maxLines: 1,
-                        overflow: TextOverflow.fade,
-                      ),
-                    ),
-                ],
-                selected: {_kind},
-                onSelectionChanged: (s) => setState(() => _kind = s.first),
+              // Desktop: a compact switch at its own width, like a Mac
+              // segmented control; phones keep it full width.
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                widthFactor: context.isWide ? null : 1,
+                child: SizedBox(
+                  width: context.isWide ? null : double.infinity,
+                  child: SegmentedButton<DueKind>(
+                    showSelectedIcon: false,
+                    segments: [
+                      for (final k in DueKind.values)
+                        ButtonSegment(
+                          value: k,
+                          label: Text(
+                            '${_tabLabel(k)} ${_count(state, k)}',
+                            maxLines: 1,
+                            overflow: TextOverflow.fade,
+                          ),
+                        ),
+                    ],
+                    selected: {_kind},
+                    onSelectionChanged: (s) => setState(() => _kind = s.first),
+                  ),
+                ),
               ),
               const SizedBox(height: Space.l),
               Text(

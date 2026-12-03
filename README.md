@@ -65,6 +65,18 @@ keyPassword=…
 per-ABI APKs (uploaded as a workflow artifact), and deploys GitHub Pages from
 `main` only. The repository's Pages source must be **GitHub Actions**.
 
+**CI signing.** On pushes and manual runs (never pull requests), the APKs
+are signed with the release key when these repository secrets exist
+(Settings → Secrets and variables → Actions):
+
+- `ANDROID_KEYSTORE_BASE64`: the keystore, base64-encoded
+  (`base64 -i ~/.android-keys/obol-release.jks | pbcopy`)
+- `ANDROID_KEYSTORE_PASSWORD`: its password (store and key are the same)
+
+CI then checks every APK carries the release certificate (SHA-256
+`3b17e180…d9b3`) and names the artifact `obol-android-apks-release-signed`.
+Without the secrets it warns and uploads debug-signed APKs.
+
 ## Moving data from the old app
 
 The web app keeps the old app's storage format (schema v4), but Flutter on

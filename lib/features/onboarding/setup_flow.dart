@@ -177,7 +177,7 @@ class _SetupFlowState extends State<SetupFlow> {
       Material(
         color: c.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Radii.soft),
+          borderRadius: BorderRadius.circular(context.softRadius),
           side: BorderSide(color: c.separator),
         ),
         clipBehavior: Clip.antiAlias,

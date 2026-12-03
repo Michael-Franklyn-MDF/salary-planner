@@ -138,9 +138,9 @@ class _Key extends StatelessWidget {
       excludeSemantics: true,
       child: Material(
         color: soft ? c.surface2 : c.surface,
-        borderRadius: BorderRadius.circular(Radii.soft),
+        borderRadius: BorderRadius.circular(context.softRadius),
         child: InkWell(
-          borderRadius: BorderRadius.circular(Radii.soft),
+          borderRadius: BorderRadius.circular(context.softRadius),
           onTap: () {
             HapticFeedback.selectionClick();
             onTap();

@@ -90,6 +90,19 @@ class ObolColors extends ThemeExtension<ObolColors> {
   }
 }
 
+/// The title the desktop toolbar is showing, so a page can leave out a
+/// heading that would only repeat it. Absent on phones.
+class ToolbarTitle extends InheritedWidget {
+  const ToolbarTitle({super.key, required this.title, required super.child});
+  final String title;
+
+  static String? of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<ToolbarTitle>()?.title;
+
+  @override
+  bool updateShouldNotify(ToolbarTitle oldWidget) => title != oldWidget.title;
+}
+
 /// Spacing (4px grid), radii and sizes.
 abstract final class Space {
   static const xs = 4.0;
@@ -110,6 +123,11 @@ abstract final class Radii {
   static const card = 20.0;
   static const soft = 16.0;
   static const pill = 999.0;
+
+  /// Desktop (wide) corners, closer to macOS controls and grouped lists.
+  static const desktopCard = 12.0;
+  static const desktopSoft = 10.0;
+  static const desktopControl = 8.0;
 }
 
 const motionFast = Duration(milliseconds: 150);
@@ -152,4 +170,8 @@ extension ObolTheme on BuildContext {
   ObolColors get colors => Theme.of(this).extension<ObolColors>()!;
   bool get reduceMotion => MediaQuery.maybeDisableAnimationsOf(this) ?? false;
   bool get isWide => MediaQuery.sizeOf(this).width >= Space.wide;
+
+  /// Card and tile corners: softer on phones, tighter Mac-style on desktop.
+  double get cardRadius => isWide ? Radii.desktopCard : Radii.card;
+  double get softRadius => isWide ? Radii.desktopSoft : Radii.soft;
 }
