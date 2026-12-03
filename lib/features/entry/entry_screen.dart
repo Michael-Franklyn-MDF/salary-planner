@@ -217,99 +217,122 @@ class _EntryScreenState extends State<EntryScreen> {
                   _onKey(key);
                   return KeyEventResult.handled;
                 },
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(Space.l, Space.xs, Space.l, Space.l),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Row(
-                        children: [
-                          BackLink(label: 'Cancel', onPressed: _onBack),
-                          const Spacer(),
-                          if (_isEdit)
-                            IconButton(
-                              tooltip: 'Delete expense',
-                              color: c.danger,
-                              onPressed: _delete,
-                              icon: const Icon(Icons.delete_outline_rounded),
-                            ),
-                        ],
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: Space.s),
-                        child: Row(
+                child: CustomScrollView(
+                  slivers: [
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(Space.l, Space.xs, Space.l, Space.l),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            Expanded(
-                              child: Semantics(header: true, child: Text(title, style: Styles.headline)),
+                            Row(
+                              children: [
+                                BackLink(label: 'Cancel', onPressed: _onBack),
+                                const Spacer(),
+                                if (_isEdit)
+                                  IconButton(
+                                    tooltip: 'Delete expense',
+                                    color: c.danger,
+                                    onPressed: _delete,
+                                    icon: const Icon(Icons.delete_outline_rounded),
+                                  ),
+                              ],
                             ),
-                            if (_restoredDraft)
-                              ActionChip(
-                                avatar: const Icon(Icons.close_rounded, size: 16),
-                                label: const Text('Clear draft'),
-                                onPressed: _clearDraft,
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: Space.s),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: Semantics(
+                                      header: true,
+                                      child: Text(title, style: Styles.headline),
+                                    ),
+                                  ),
+                                  if (_restoredDraft)
+                                    ActionChip(
+                                      avatar: const Icon(Icons.close_rounded, size: 16),
+                                      label: const Text('Clear draft'),
+                                      onPressed: _clearDraft,
+                                    ),
+                                ],
                               ),
+                            ),
+                            const SizedBox(height: Space.s),
+                            _AmountDisplay(
+                              value: value,
+                              expression: _hasOperator ? _expression : null,
+                              error: _error,
+                              color: widget.income ? c.text : null,
+                            ),
+                            const SizedBox(height: Space.s),
+                            if (!widget.income) ...[
+                              _CategoryChips(
+                                categories: store.state.categories,
+                                selected: _category,
+                                onSelected: (id) {
+                                  setState(() => _category = id);
+                                  _persistDraft();
+                                },
+                              ),
+                              const SizedBox(height: Space.s),
+                            ],
+                            Row(
+                              children: [
+                                _DateChip(
+                                  date: _date,
+                                  today: store.today,
+                                  firstDate: firstDate,
+                                  onChanged: (d) {
+                                    setState(() => _date = d);
+                                    _persistDraft();
+                                  },
+                                ),
+                                const SizedBox(width: Space.s),
+                                Expanded(
+                                  child: TextField(
+                                    controller: _note,
+                                    maxLength: 120,
+                                    textCapitalization: TextCapitalization.sentences,
+                                    style: Styles.body,
+                                    decoration: InputDecoration(
+                                      isDense: true,
+                                      counterText: '',
+                                      hintText: widget.income
+                                          ? 'Where it came from (optional)'
+                                          : 'Note (optional)',
+                                      contentPadding: const EdgeInsets.symmetric(
+                                        horizontal: Space.l,
+                                        vertical: 13,
+                                      ),
+                                    ),
+                                    onSubmitted: (_) => _keypadFocus.requestFocus(),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: Space.m),
+                            Expanded(
+                              child: Align(
+                                alignment: Alignment.bottomCenter,
+                                child: ConstrainedBox(
+                                  constraints: const BoxConstraints(minHeight: 236, maxHeight: 352),
+                                  child: AmountKeypad(onKey: _onKey),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: Space.m),
+                            FilledButton(
+                              onPressed: _save,
+                              child: Text(
+                                widget.income ? 'Record income' : (_isEdit ? 'Save changes' : 'Add expense'),
+                              ),
+                            ),
                           ],
                         ),
                       ),
-                      const SizedBox(height: Space.s),
-                      _AmountDisplay(
-                        value: value,
-                        expression: _hasOperator ? _expression : null,
-                        error: _error,
-                        color: widget.income ? c.text : null,
-                      ),
-                      const SizedBox(height: Space.s),
-                      if (!widget.income) ...[
-                        _CategoryChips(
-                          categories: store.state.categories,
-                          selected: _category,
-                          onSelected: (id) {
-                            setState(() => _category = id);
-                            _persistDraft();
-                          },
-                        ),
-                        const SizedBox(height: Space.s),
-                      ],
-                      Row(
-                        children: [
-                          _DateChip(
-                            date: _date,
-                            today: store.today,
-                            firstDate: firstDate,
-                            onChanged: (d) {
-                              setState(() => _date = d);
-                              _persistDraft();
-                            },
-                          ),
-                          const SizedBox(width: Space.s),
-                          Expanded(
-                            child: TextField(
-                              controller: _note,
-                              maxLength: 120,
-                              textCapitalization: TextCapitalization.sentences,
-                              style: Styles.body,
-                              decoration: InputDecoration(
-                                isDense: true,
-                                counterText: '',
-                                hintText: widget.income ? 'Where it came from (optional)' : 'Note (optional)',
-                                contentPadding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: 13),
-                              ),
-                              onSubmitted: (_) => _keypadFocus.requestFocus(),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: Space.m),
-                      Expanded(child: AmountKeypad(onKey: _onKey)),
-                      const SizedBox(height: Space.m),
-                      FilledButton(
-                        onPressed: _save,
-                        child: Text(
-                          widget.income ? 'Record income' : (_isEdit ? 'Save changes' : 'Add expense'),
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -334,31 +357,34 @@ class _AmountDisplay extends StatelessWidget {
       liveRegion: true,
       label: 'Amount ${formatMoney(value ?? 0)}${expression != null ? ', from $expression' : ''}',
       excludeSemantics: true,
-      child: Column(
-        children: [
-          SizedBox(
-            height: 20,
-            child: expression == null
-                ? null
-                : Text('$expression =', style: Styles.small.copyWith(color: c.muted), maxLines: 1),
-          ),
-          SizedBox(
-            height: 60,
-            child: Center(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  formatMoney(value ?? 0),
-                  style: Styles.display.copyWith(color: value == null ? c.muted : (color ?? c.text)),
+      child: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.4,
+        child: Column(
+          children: [
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 20),
+              child: expression == null
+                  ? null
+                  : Text('$expression =', style: Styles.small.copyWith(color: c.muted), maxLines: 1),
+            ),
+            SizedBox(
+              height: 60,
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    formatMoney(value ?? 0),
+                    style: Styles.display.copyWith(color: value == null ? c.muted : (color ?? c.text)),
+                  ),
                 ),
               ),
             ),
-          ),
-          SizedBox(
-            height: 18,
-            child: error == null ? null : Text(error!, style: Styles.small.copyWith(color: c.danger)),
-          ),
-        ],
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 18),
+              child: error == null ? null : Text(error!, style: Styles.small.copyWith(color: c.danger)),
+            ),
+          ],
+        ),
       ),
     );
   }

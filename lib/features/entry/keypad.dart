@@ -56,8 +56,9 @@ String? keyForEvent(KeyEvent event) {
   };
 }
 
-/// Calculator keypad: an operator row and a 3×4 number grid.
-/// Key height adapts so the whole entry screen fits on small phones.
+/// Calculator keypad: an operator row and a 3×4 number grid. Rows share
+/// the height they are given, so keys grow on tall screens and shrink (to a
+/// usable minimum set by the parent) on small ones.
 class AmountKeypad extends StatelessWidget {
   const AmountKeypad({super.key, required this.onKey, this.showOperators = true});
   final ValueChanged<String> onKey;
@@ -70,64 +71,50 @@ class AmountKeypad extends StatelessWidget {
     ['.', '0', '⌫'],
   ];
 
+  Widget _row(List<Widget> keys) => Row(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final (i, key) in keys.indexed) ...[
+        if (i > 0) const SizedBox(width: Space.s),
+        Expanded(child: key),
+      ],
+    ],
+  );
+
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) {
-      const gap = Space.s;
-      final rows = showOperators ? 5 : 4;
-      final available = constraints.maxHeight.isFinite ? constraints.maxHeight : 400;
-      final keyHeight = ((available - gap * (rows - 1)) / rows).clamp(40.0, 60.0);
-      return Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (showOperators) ...[
-            Row(
-              children: [
-                for (final (i, op) in [plus, minus, times, divide].indexed) ...[
-                  if (i > 0) const SizedBox(width: gap),
-                  Expanded(
-                    child: _Key(label: op, height: keyHeight - 6, soft: true, onTap: () => onKey(op)),
-                  ),
-                ],
-              ],
-            ),
-            const SizedBox(height: gap),
-          ],
-          for (final (r, row) in _rows.indexed) ...[
-            if (r > 0) const SizedBox(height: gap),
-            Row(
-              children: [
-                for (final (i, k) in row.indexed) ...[
-                  if (i > 0) const SizedBox(width: gap),
-                  Expanded(
-                    child: _Key(
-                      label: k,
-                      height: keyHeight,
-                      onTap: () => onKey(k),
-                      onLongPress: k == '⌫' ? () => onKey('C') : null,
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ],
+  Widget build(BuildContext context) => MediaQuery.withClampedTextScaling(
+    maxScaleFactor: 1.4,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (showOperators) ...[
+          Expanded(
+            flex: 4,
+            child: _row([
+              for (final op in [plus, minus, times, divide])
+                _Key(label: op, soft: true, onTap: () => onKey(op)),
+            ]),
+          ),
+          const SizedBox(height: Space.s),
         ],
-      );
-    },
+        for (final (r, row) in _rows.indexed) ...[
+          if (r > 0) const SizedBox(height: Space.s),
+          Expanded(
+            flex: 5,
+            child: _row([
+              for (final k in row)
+                _Key(label: k, onTap: () => onKey(k), onLongPress: k == '⌫' ? () => onKey('C') : null),
+            ]),
+          ),
+        ],
+      ],
+    ),
   );
 }
 
 class _Key extends StatelessWidget {
-  const _Key({
-    required this.label,
-    required this.height,
-    required this.onTap,
-    this.onLongPress,
-    this.soft = false,
-  });
+  const _Key({required this.label, required this.onTap, this.onLongPress, this.soft = false});
   final String label;
-  final double height;
   final VoidCallback onTap;
   final VoidCallback? onLongPress;
   final bool soft;
@@ -159,16 +146,13 @@ class _Key extends StatelessWidget {
             onTap();
           },
           onLongPress: onLongPress,
-          child: SizedBox(
-            height: height,
-            child: Center(
-              child: label == '⌫'
-                  ? Icon(Icons.backspace_outlined, color: c.text)
-                  : Text(
-                      label,
-                      style: Styles.key.copyWith(fontSize: soft ? 22 : 26, color: c.text),
-                    ),
-            ),
+          child: Center(
+            child: label == '⌫'
+                ? Icon(Icons.backspace_outlined, color: c.text)
+                : Text(
+                    label,
+                    style: Styles.key.copyWith(fontSize: soft ? 22 : 26, color: c.text),
+                  ),
           ),
         ),
       ),

@@ -33,7 +33,11 @@ void main() {
         'onActive/active': (c.onActive, c.active),
       };
       for (final MapEntry(:key, value: (fg, bg)) in pairs.entries) {
-        expect(contrast(fg, bg), greaterThanOrEqualTo(4.5), reason: '$name $key = ${contrast(fg, bg).toStringAsFixed(2)}');
+        expect(
+          contrast(fg, bg),
+          greaterThanOrEqualTo(4.5),
+          reason: '$name $key = ${contrast(fg, bg).toStringAsFixed(2)}',
+        );
       }
     });
   }

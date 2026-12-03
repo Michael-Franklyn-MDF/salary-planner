@@ -184,22 +184,16 @@ class _FreeLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Free until payday, after bills', style: Styles.small.copyWith(color: c.muted)),
-              MoneyText(a.free, style: Styles.displaySmall, color: a.free < 0 ? c.danger : c.text),
-            ],
-          ),
-        ),
+        Text('Free until payday, after bills', style: Styles.small.copyWith(color: c.muted)),
+        MoneyText(a.free, style: Styles.displaySmall, color: a.free < 0 ? c.danger : c.text),
         TextButton.icon(
+          style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 4)),
           onPressed: () => context.push('/entry?kind=income'),
           icon: const Icon(Icons.south_west_rounded, size: 18),
-          label: const Text('Record income'),
+          label: const Text('Record income received'),
         ),
       ],
     );

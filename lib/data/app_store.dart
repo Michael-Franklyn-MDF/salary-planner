@@ -81,11 +81,16 @@ class AppStore extends ChangeNotifier {
 
   bool get hasCycle => _state.cycle != null;
 
+  /// Changes only when a pay cycle starts or is cleared. The router listens
+  /// to this rather than to every data change.
+  late final ValueNotifier<bool> cycleStatus = ValueNotifier(hasCycle);
+
   /// Applies [next], notifies listeners and saves. Returns the previous state.
   AppState commit(AppState next) {
     final previous = _state;
     if (identical(previous, next)) return previous;
     _state = next;
+    cycleStatus.value = hasCycle;
     notifyListeners();
     _queueSave();
     return previous;

@@ -59,7 +59,11 @@ void main() {
   });
 
   testWidgets('onboarding sets up a cycle and shows the first number', (tester) async {
-    final store = AppStore(store: MemoryStore(), clock: () => today);
+    final store = AppStore(
+      store: MemoryStore(),
+      clock: () => today,
+      initial: newStore(withCycle: false).state,
+    );
     await pumpApp(tester, store);
     await tester.tap(find.text('Get started'));
     await tester.pumpAndSettle();

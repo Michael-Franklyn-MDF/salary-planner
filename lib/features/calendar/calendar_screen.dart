@@ -146,7 +146,7 @@ class _MonthGrid extends StatelessWidget {
                 ),
               ),
               if (!inThisMonth || selected != store.today)
-                TextButton(onPressed: onToday, child: const Text('Today')),
+                IconButton(tooltip: 'Go to today', onPressed: onToday, icon: const Icon(Icons.today_rounded)),
               IconButton(
                 tooltip: 'Next month',
                 onPressed: () => onShift(1),
@@ -170,32 +170,36 @@ class _MonthGrid extends StatelessWidget {
             ],
           ),
           const SizedBox(height: Space.s),
-          GridView.count(
-            crossAxisCount: 7,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 4,
-            childAspectRatio: 0.92,
-            children: [
-              for (var i = 0; i < offset; i++) const SizedBox.shrink(),
-              for (var d = 1; d <= count; d++)
-                _DayCell(
-                  date: formatDateKey(year, month, d),
-                  selected: formatDateKey(year, month, d) == selected,
-                  today: formatDateKey(year, month, d) == store.today,
-                  payday: formatDateKey(year, month, d) == payday,
-                  hasUnpaid: due.any(
-                    (x) =>
-                        x.date == formatDateKey(year, month, d) && !isPaid(state, x.kind, x.item.id, x.date),
+          MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.3,
+            child: GridView.count(
+              crossAxisCount: 7,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              mainAxisSpacing: 4,
+              childAspectRatio: 0.92,
+              children: [
+                for (var i = 0; i < offset; i++) const SizedBox.shrink(),
+                for (var d = 1; d <= count; d++)
+                  _DayCell(
+                    date: formatDateKey(year, month, d),
+                    selected: formatDateKey(year, month, d) == selected,
+                    today: formatDateKey(year, month, d) == store.today,
+                    payday: formatDateKey(year, month, d) == payday,
+                    hasUnpaid: due.any(
+                      (x) =>
+                          x.date == formatDateKey(year, month, d) &&
+                          !isPaid(state, x.kind, x.item.id, x.date),
+                    ),
+                    hasPaid: due.any(
+                      (x) =>
+                          x.date == formatDateKey(year, month, d) && isPaid(state, x.kind, x.item.id, x.date),
+                    ),
+                    hasSpend: spentDays.contains(formatDateKey(year, month, d)),
+                    onTap: onSelect,
                   ),
-                  hasPaid: due.any(
-                    (x) =>
-                        x.date == formatDateKey(year, month, d) && isPaid(state, x.kind, x.item.id, x.date),
-                  ),
-                  hasSpend: spentDays.contains(formatDateKey(year, month, d)),
-                  onTap: onSelect,
-                ),
-            ],
+              ],
+            ),
           ),
           const SizedBox(height: Space.s),
           ExcludeSemantics(
@@ -289,39 +293,42 @@ class _DayCell extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(Radii.soft),
           onTap: () => onTap(date),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(3),
-                decoration: payday
-                    ? BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: fg, width: 1.5),
-                      )
-                    : null,
-                child: Text(
-                  '$day',
-                  style: Styles.bodyStrong.copyWith(
-                    color: fg,
-                    fontWeight: today ? FontWeight.w700 : FontWeight.w500,
-                    fontFeatures: const [FontFeature.tabularFigures()],
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(3),
+                  decoration: payday
+                      ? BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(color: fg, width: 1.5),
+                        )
+                      : null,
+                  child: Text(
+                    '$day',
+                    style: Styles.bodyStrong.copyWith(
+                      color: fg,
+                      fontWeight: today ? FontWeight.w700 : FontWeight.w500,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 3),
-              SizedBox(
-                height: 6,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (hasUnpaid) _dot(fg, square: true),
-                    if (!hasUnpaid && hasPaid) _dot(fg.withValues(alpha: 0.45), square: true),
-                    if (hasSpend) _dot(selected ? fg.withValues(alpha: 0.7) : c.muted),
-                  ],
+                const SizedBox(height: 3),
+                SizedBox(
+                  height: 6,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (hasUnpaid) _dot(fg, square: true),
+                      if (!hasUnpaid && hasPaid) _dot(fg.withValues(alpha: 0.45), square: true),
+                      if (hasSpend) _dot(selected ? fg.withValues(alpha: 0.7) : c.muted),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

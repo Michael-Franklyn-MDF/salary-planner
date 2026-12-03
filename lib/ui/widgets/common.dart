@@ -502,6 +502,7 @@ Future<T?> showObolSheet<T>(
   context: context,
   isScrollControlled: true,
   useSafeArea: true,
+  useRootNavigator: true,
   builder: (context) => Padding(
     padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
     child: SingleChildScrollView(

@@ -113,7 +113,12 @@ class AppShell extends StatelessWidget {
       body: Stack(
         children: [
           Positioned.fill(child: child),
-          Positioned(left: 0, right: 0, bottom: 0, child: _Dock(index: _index)),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.3, child: _Dock(index: _index)),
+          ),
         ],
       ),
     );
@@ -149,25 +154,31 @@ class _Dock extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(Space.xl, Space.m, Space.xl, 0),
               child: Row(
                 children: [
-                  Semantics(
-                    container: true,
-                    explicitChildNodes: true,
-                    label: 'Main navigation',
-                    child: Container(
-                      padding: const EdgeInsets.all(Space.s),
-                      decoration: BoxDecoration(
-                        color: c.dock,
-                        borderRadius: BorderRadius.circular(36),
-                        boxShadow: shadow,
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          for (final (i, t) in _tabs.indexed) _DockButton(tab: t, selected: i == index),
-                        ],
+                  Flexible(
+                    child: Semantics(
+                      container: true,
+                      explicitChildNodes: true,
+                      label: 'Main navigation',
+                      child: Container(
+                        padding: const EdgeInsets.all(Space.s),
+                        decoration: BoxDecoration(
+                          color: c.dock,
+                          borderRadius: BorderRadius.circular(36),
+                          boxShadow: shadow,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (final (i, t) in _tabs.indexed)
+                              i == index
+                                  ? Flexible(child: _DockButton(tab: t, selected: true))
+                                  : _DockButton(tab: t, selected: false),
+                          ],
+                        ),
                       ),
                     ),
                   ),
+                  const SizedBox(width: Space.m),
                   const Spacer(),
                   Semantics(
                     button: true,
@@ -234,7 +245,14 @@ class _DockButton extends StatelessWidget {
                     Icon(selected ? tab.selectedIcon : tab.icon, color: fg, size: 22),
                     if (selected) ...[
                       const SizedBox(width: Space.s),
-                      Text(tab.label, style: Styles.label.copyWith(color: fg)),
+                      Flexible(
+                        child: Text(
+                          tab.label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Styles.label.copyWith(color: fg),
+                        ),
+                      ),
                     ],
                   ],
                 ),

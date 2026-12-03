@@ -24,7 +24,7 @@ const _tabs = {'/home', '/calendar', '/plan'};
 
 GoRouter buildRouter(AppStore store, {String? initialLocation}) => GoRouter(
   initialLocation: initialLocation ?? (store.hasCycle ? '/home' : '/welcome'),
-  refreshListenable: store,
+  refreshListenable: store.cycleStatus,
   redirect: (context, state) {
     final path = state.uri.path;
     if (!store.hasCycle && (_tabs.contains(path) || path == '/payday')) return '/welcome';
