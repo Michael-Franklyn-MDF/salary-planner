@@ -47,8 +47,9 @@ class HomeScreen extends StatelessWidget {
       bottom: false,
       child: wide
           ? SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(40, 32, 40, 40),
-              child: Center(
+              padding: const EdgeInsets.fromLTRB(Space.xxl, Space.xl, Space.xxl, 40),
+              child: Align(
+                alignment: AlignmentDirectional.topStart,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 1100),
                   child: Column(

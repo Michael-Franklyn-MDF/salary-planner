@@ -55,15 +55,14 @@ class _CalendarScreenState extends State<CalendarScreen> {
       bottom: false,
       child: wide
           ? SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(40, 32, 40, 40),
-              child: Center(
+              padding: const EdgeInsets.fromLTRB(Space.xxl, Space.xl, Space.xxl, 40),
+              child: Align(
+                alignment: AlignmentDirectional.topStart,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 1100),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const PageTitle(eyebrow: 'Your month', title: 'Calendar'),
-                      const SizedBox(height: Space.xxl),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -129,7 +128,7 @@ class _MonthGrid extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(Space.m),
-      decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(Radii.card)),
+      decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(context.cardRadius)),
       child: Column(
         children: [
           Row(
@@ -287,11 +286,11 @@ class _DayCell extends StatelessWidget {
       child: Material(
         color: selected ? c.accent : Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Radii.soft),
+          borderRadius: BorderRadius.circular(context.softRadius),
           side: today && !selected ? BorderSide(color: c.accent) : BorderSide.none,
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(Radii.soft),
+          borderRadius: BorderRadius.circular(context.softRadius),
           onTap: () => onTap(date),
           child: FittedBox(
             fit: BoxFit.scaleDown,

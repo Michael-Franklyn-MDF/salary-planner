@@ -81,7 +81,7 @@ class ObolCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final radius = BorderRadius.circular(soft ? Radii.soft : Radii.card);
+    final radius = BorderRadius.circular(soft ? context.softRadius : context.cardRadius);
     return Material(
       color: soft ? c.surface2 : c.surface,
       shape: RoundedRectangleBorder(
@@ -108,14 +108,19 @@ class ListGroup extends StatelessWidget {
     final c = context.colors;
     return Material(
       color: c.surface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.card - 2)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.cardRadius - 2)),
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: children.isEmpty && empty != null
             ? [Padding(padding: const EdgeInsets.all(Space.l), child: empty)]
             : [
                 for (var i = 0; i < children.length; i++) ...[
-                  if (i > 0) Divider(indent: Space.l + 40, endIndent: 0, color: c.separator),
+                  if (i > 0)
+                    Divider(
+                      indent: context.isWide ? Space.m + 2 + 42 : Space.l + 40,
+                      endIndent: 0,
+                      color: c.separator,
+                    ),
                   children[i],
                 ],
               ],
@@ -154,6 +159,7 @@ class RowTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final wide = context.isWide;
     return MergeSemantics(
       child: Semantics(
         button: onTap != null,
@@ -161,12 +167,17 @@ class RowTile extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 60),
+            constraints: BoxConstraints(minHeight: wide ? 48 : 60),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.m - 2),
+              padding: wide
+                  ? const EdgeInsets.symmetric(horizontal: Space.m + 2, vertical: Space.s)
+                  : const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.m - 2),
               child: Row(
                 children: [
-                  if (icon != null) ...[IconTile(icon!), const SizedBox(width: Space.m)],
+                  if (icon != null) ...[
+                    IconTile(icon!, size: wide ? 30 : 36),
+                    const SizedBox(width: Space.m),
+                  ],
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -220,7 +231,10 @@ class IconTile extends StatelessWidget {
     child: Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(color: context.colors.surface2, borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+        color: context.colors.surface2,
+        borderRadius: BorderRadius.circular(size * 0.25),
+      ),
       child: Icon(icon, size: size * 0.55, color: context.colors.text),
     ),
   );
@@ -236,7 +250,7 @@ class EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ObolCard(
     soft: true,
-    padding: const EdgeInsets.all(Space.xl - 4),
+    padding: EdgeInsets.all(context.isWide ? Space.l + 2 : Space.xl - 4),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -314,32 +328,61 @@ class PageFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final wide = context.isWide;
+    final hPad = wide ? Space.xxl : Space.xl;
+    // Keep the readable column at Space.content once padding is taken off.
+    final maxWidth = Space.content + 2 * (hPad - Space.xl);
     return Scaffold(
       body: SafeArea(
-        child: Center(
+        child: Align(
+          alignment: wide ? AlignmentDirectional.topStart : AlignmentDirectional.topCenter,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: Space.content),
+            constraints: BoxConstraints(maxWidth: maxWidth),
             child: Column(
               children: [
                 Expanded(
                   child: ListView(
-                    padding: const EdgeInsets.fromLTRB(Space.xl, Space.s, Space.xl, Space.xl),
+                    padding: EdgeInsets.fromLTRB(hPad, wide ? Space.l : Space.s, hPad, Space.xl),
                     children: [
-                      if (showBack)
+                      // On desktop a page reached from the sidebar has nothing
+                      // to go back to, so it shows no Back link.
+                      if (showBack && (!wide || onBack != null || context.canPop()))
                         Align(
                           alignment: AlignmentDirectional.centerStart,
                           child: BackLink(onPressed: onBack),
                         )
                       else
-                        const SizedBox(height: Space.xl),
-                      const SizedBox(height: Space.s),
-                      PageTitle(title: title, eyebrow: eyebrow, trailing: trailing),
-                      const SizedBox(height: Space.xl - 4),
+                        SizedBox(height: wide ? Space.s : Space.xl),
+                      // On desktop the toolbar may already name this page.
+                      if (wide && ToolbarTitle.of(context) == title) ...[
+                        if (trailing != null)
+                          Align(alignment: AlignmentDirectional.centerEnd, child: trailing),
+                        const SizedBox(height: Space.s),
+                      ] else ...[
+                        const SizedBox(height: Space.s),
+                        PageTitle(title: title, eyebrow: eyebrow, trailing: trailing),
+                        const SizedBox(height: Space.xl - 4),
+                      ],
                       ...children,
                     ],
                   ),
                 ),
-                if (actions.isNotEmpty)
+                if (actions.isNotEmpty && wide)
+                  // Desktop: a compact footer, primary action on the right.
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(hPad, Space.m, hPad, Space.l),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: Wrap(
+                        alignment: WrapAlignment.end,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: Space.s,
+                        runSpacing: Space.s,
+                        children: actions.reversed.toList(),
+                      ),
+                    ),
+                  )
+                else if (actions.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(Space.xl, Space.s, Space.xl, Space.l),
                     child: Column(
@@ -503,24 +546,43 @@ Future<T?> showObolSheet<T>(
   required String title,
   String? eyebrow,
   required WidgetBuilder builder,
-}) => showModalBottomSheet<T>(
-  context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
-  useRootNavigator: true,
-  builder: (context) => Padding(
-    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-    child: SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(Space.xl, 0, Space.xl, Space.xl),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          PageTitle(title: title, eyebrow: eyebrow),
-          const SizedBox(height: Space.l),
-          Builder(builder: builder),
-        ],
-      ),
+}) {
+  Widget body(BuildContext context, EdgeInsets padding) => SingleChildScrollView(
+    padding: padding,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        PageTitle(title: title, eyebrow: eyebrow),
+        const SizedBox(height: Space.l),
+        Builder(builder: builder),
+      ],
     ),
-  ),
-);
+  );
+
+  // Desktop: a centred dialog, as a Mac app would show a sheet.
+  if (context.isWide) {
+    return showDialog<T>(
+      context: context,
+      useRootNavigator: true,
+      builder: (context) => Dialog(
+        insetPadding: const EdgeInsets.all(Space.xl),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: body(context, const EdgeInsets.all(Space.xl)),
+        ),
+      ),
+    );
+  }
+
+  return showModalBottomSheet<T>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    useRootNavigator: true,
+    builder: (context) => Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: body(context, const EdgeInsets.fromLTRB(Space.xl, 0, Space.xl, Space.xl)),
+    ),
+  );
+}

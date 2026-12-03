@@ -181,7 +181,7 @@ class DateField extends StatelessWidget {
         label: '$label, ${value == null ? 'not set' : formatLongDate(value!)}',
         excludeSemantics: true,
         child: InkWell(
-          borderRadius: BorderRadius.circular(Radii.soft),
+          borderRadius: BorderRadius.circular(context.softRadius),
           onTap: () => _pick(context),
           child: InputDecorator(
             isEmpty: false,
@@ -213,6 +213,37 @@ class ChoiceList<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    if (context.isWide) {
+      // Desktop: one grouped list with hairlines, like macOS settings.
+      return RadioGroup<T>(
+        groupValue: value,
+        onChanged: (v) {
+          if (v != null) onChanged(v);
+        },
+        child: Material(
+          color: c.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(context.cardRadius),
+            side: BorderSide(color: c.separator),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            children: [
+              for (final (i, (v, label, detail)) in options.indexed) ...[
+                if (i > 0) Divider(indent: 56, color: c.separator),
+                RadioListTile<T>(
+                  value: v,
+                  dense: true,
+                  title: Text(label, style: Styles.bodyStrong.copyWith(fontSize: 14)),
+                  subtitle: detail == null ? null : Text(detail),
+                  activeColor: c.accent,
+                ),
+              ],
+            ],
+          ),
+        ),
+      );
+    }
     return RadioGroup<T>(
       groupValue: value,
       onChanged: (v) {
