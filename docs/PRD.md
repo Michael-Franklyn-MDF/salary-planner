@@ -1,119 +1,121 @@
-# Salary Planner v2: Product Requirements
+# Obol v3: Product requirements
 
-Status: living document. v1 is shipped and frozen at tag `v1.0`.
+Status: living document. v1 (`v1.0`) and v2 (`v2.0`, v2.1 on `main`) were
+React/JS PWAs called Salary Planner; v3 rebuilds the app in Flutter around a
+pay-cycle model. v2.1 documents are in `docs/archive/`.
 
 ## 1. Overview
 
-v2 rebuilds the Salary Planner PWA in React + TypeScript with four tabs (Home, Spend, Calendar, Plan), an always-visible "left to spend" mini-player, and an Apple-style design.
+Obol answers one question: **how much can I safely spend today?**
 
-- Owner and only user: Franklyn (Nairobi, Kenya)
-- Currency: KES, displayed as `KSh`
-- Platform: mobile-first PWA on GitHub Pages, also usable in a desktop browser
-- Lives in the same repo on branch `v2`, served from the same URL, so the installed phone app and its saved data carry over
+- Single user (the owner), in Nairobi. Currency KES, shown as `KSh`.
+- Android, iOS and web (GitHub Pages at `/salary-planner/`, installable,
+  works offline).
+- No backend, accounts, analytics or network calls. Data stays on the
+  device.
 
 ## 2. Goals
 
-1. "How much can I still spend?" is answered at a glance on every tab.
-2. Logging a purchase takes under 10 seconds, using a keypad.
-3. Bills, debts, and one-off costs are visible on a calendar.
-4. Existing v1 data survives migration untouched.
-5. Installable, works offline, feels native.
+1. "Safe to spend today" is the first thing on Home, always current.
+2. Bills due before payday are set aside before anything else.
+3. Logging a purchase takes under 10 seconds, with a keypad that can add
+   up (`500 + 2 × 350`).
+4. Bills, debts and spending are visible on a calendar.
+5. Data from the old app moves over by backup file, untouched.
+6. Usable at large text sizes, in light and dark, one-handed on a phone.
 
 ## 3. Non-goals
 
-- No backend, accounts, sharing, or analytics.
-- No bank or M-PESA integration.
-- No financial advice or investment features.
-- No network calls except loading the app's own files.
+- Bank or M-PESA integration, syncing, sharing, multiple users.
+- Financial advice or investment features.
+- Monthly budgeting by category (spending is recorded by category for
+  reference only).
 
-## 4. Behaviour to preserve from v1
+## 4. The model
 
-Do not change these results. They are covered by tests (see `TASKS.md`).
+A **pay cycle** runs from today to the next payday.
 
-- `remaining = income - (recurring + one-offs + debts)`
-- `remainingToSpend = remaining - this month's daily spend`
-- Daily spend entries: amount, category, date, optional note. Add, edit, delete.
-- Categories: add, rename, delete. Deleting moves its entries to "Other".
-- JSON export and import as a backup.
-- Data stays in `localStorage` under the key `salary-planner-v1`.
+- Setup asks for: next payday, how often you're paid (monthly, twice
+  monthly, every two weeks, weekly), usual take-home pay, the money you have
+  now, and whether bills should be set aside.
+- **Bills** are recurring expenses, debt repayments and one-off costs due
+  before payday, plus unpaid ones carried from the last cycle.
+- **Free until payday** = balance − bills set aside.
+- **Daily allowance** = (free + today's spending) ÷ days left.
+  **Safe to spend today** = allowance − today's spending. Unspent money
+  raises tomorrow's figure; overspending lowers it.
+- Spending, income received and bills paid change the balance as they are
+  recorded. Marking a bill paid releases its reservation.
+- **Payday**: Home shows what is left and asks you to confirm the income
+  received; the next cycle starts with that money plus what was left, and
+  unpaid bills carry over.
+- The cycle can be edited (payday, frequency, pay, balance, reserving)
+  without restarting it.
 
-## 5. Navigation
+Exact formulas are in `ARCHITECTURE.md` and match the old app (parity
+tests).
 
-Bottom tab bar with four tabs: **Home, Spend, Calendar, Plan**.
+## 5. Screens
 
-### Mini-player
+- **Welcome**: what Obol does, Get started, Restore a backup.
+- **Setup** (4 steps, Back works): payday, frequency and pay; money now and
+  reserving; bills before payday (add or reuse plan items, with a preview);
+  the first number.
+- **Home**: date and greeting; the "Safe to spend today" card (allowance,
+  progress, days to payday, tap for the breakdown); free until payday;
+  record income; Coming up (bills, tap to mark paid or edit); Today's
+  spending. On payday it shows a "Left from this cycle" card instead.
+- **Add expense / record income**: amount with sums, category chips (with
+  Manage), date (today by default, no future dates), note. Fits a 360×640
+  screen. An unsaved draft survives leaving the screen; discarding an edit
+  asks first. Physical keyboards work.
+- **Activity**: spending and income by day with day totals; tap to edit.
+- **Calendar**: month grid (Monday first) with bill and spending markers,
+  today and payday marked; the selected day lists what is due (mark paid)
+  and what was spent.
+- **Plan**: Recurring, One-off and Debts with counts and totals; items
+  without a day are flagged; edit or delete in a sheet.
+- **Settings**: your name, pay cycle, categories (deleting one moves its
+  entries to Other), appearance (system, light, dark), your data (export,
+  import, clear all), help, privacy, terms.
+- Saving, deleting and paying show a snackbar with **Undo**. Destructive
+  actions that can't be undone ask first.
+- If stored data can't be read, a recovery screen offers to export it and
+  never overwrites it.
 
-A slim bar docked above the tab bar showing **Left to spend** and the amount (green when 0 or more, red when negative).
+## 6. Design
 
-- Visible on Spend, Calendar, and Plan.
-- Hidden on Home, where the same number is the hero.
-- Tapping it opens Home.
+Obol navy on cool grey, white surfaces; Lora for money, Inter for
+everything else. One accent; red only for overspending, overdue bills and
+destructive actions. Every text colour meets WCAG AA in both themes. Phones
+get a floating dock with a separate Add button; tablets and desktops get a
+navigation rail and two-column layouts.
 
-## 6. Home
+## 7. Data
 
-- Hero: **Left to spend** (`remainingToSpend`), large, with a caption "after commitments and this month's spending".
-- Secondary line: **After commitments** (`remaining`).
-- Summary cards: Income, Recurring, Upcoming, Debts, Spent this month.
-- **Coming up**: the next three due items in the next 14 days (from the calendar logic), each with date and amount. Tapping one opens that day in Calendar.
+- Stored as one JSON document (schema v4) under `salary-planner-v1`; the
+  pay cycle is under `obol`. Backups use the same format and import into
+  either app.
+- Schemas v1–v4 are migrated on load or import; newer schemas are refused
+  with a message rather than guessed at.
+- A raw copy is kept before the first migration. Loading failures never
+  write anything.
 
-## 7. Spend
+## 8. Open items
 
-- Today total and month total at the top.
-- Entry area: large amount display, keypad (1-9, `.`, 0, backspace), category chips, date (defaults to today, tap to change), optional note, **Add** button.
-- Entries listed below, grouped by day, newest first. Tap an entry to edit or delete in a bottom sheet.
-- Manage categories from a "Categories" row (add, rename, delete with entries moved to "Other").
-- Amount must be greater than 0. The keypad blocks more than 2 decimal places.
+1. **Privacy policy and terms** are marked DRAFT in the app. The owner must
+   approve final text before any app store release.
+2. **App store release** (Play Console, TestFlight) needs the owner's
+   accounts and signing keys.
+3. **Moving web data automatically** instead of by backup file would need
+   reading the old `localStorage` key directly (one extra small package,
+   `package:web`). Currently not done, by decision.
 
-## 8. Calendar
+## 9. Success criteria
 
-- Week strip at the top (week starts Monday). Swipe or use arrows to change week. A toggle expands it to a full month grid.
-- Selecting a day shows two groups: **Due** (recurring expenses, debts, one-offs on that day) and **Spent** (that day's entries and total).
-- Day markers: accent dot = something is due, grey dot = spending logged.
-- Due-date rules:
-  - Recurring expenses and debts repeat monthly on `dayOfMonth` (1 to 31, or `last`).
-  - If the month is shorter than `dayOfMonth`, the item falls on the month's last day (31 in February becomes 28 or 29).
-  - One-off costs appear only on their `date`.
-  - Debts stop appearing after their optional `endDate`.
-  - Items with no date do not appear on the calendar. Plan shows a "No date" tag on them.
-
-## 9. Plan
-
-Grouped lists, iOS inset style:
-
-- **Income** (monthly take-home)
-- **Recurring expenses**
-- **Upcoming one-off costs**
-- **Debts**
-- **Data**: export backup, import backup, clear all data
-
-Tap a row to edit in a bottom sheet (name, amount, day or date, note). Each group has an add row. Deleting asks for confirmation using an in-app dialog, not the browser `confirm()`.
-
-## 10. Data migration
-
-- v1 and v2 data are migrated to schema v3 on first load. Nothing is dropped.
-- A raw copy of the old data is saved before the first migration (see `ARCHITECTURE.md`).
-- The free-text `due` field is converted where obvious (see `ARCHITECTURE.md`), otherwise kept as a note. The owner can then assign real dates in Plan.
-
-## 11. Design
-
-Apple design language: see `UI_UX_SPEC.md`. Light and dark themes follow the system setting.
-
-## 12. Open questions (defaults apply until answered)
-
-1. Should a one-off cost dated in a future month count against this month? **Default: yes, same as v1.** Revisit after Calendar ships.
-2. Logo: keep the wallet/ledger shape, recolored for the new palette? **Default: yes.**
-3. Should unspent daily budget roll over? **Default: no, not tracked.**
-
-## 13. Success criteria
-
-- Logging a purchase takes under 10 seconds.
-- Left to spend is visible on all four tabs.
-- v1 backup file imports into v2 with every item present.
-- App installs, loads offline, and passes Lighthouse PWA checks.
-- The installed phone app updates to v2 with data intact.
-
-## 14. Constraints
-
-- Static hosting only (GitHub Pages).
-- Keep dependencies small. Ask before adding any beyond those in `ARCHITECTURE.md`.
-- The installed PWA must keep working through the update, so `start_url`, `scope`, and the service worker filename do not change.
+- A purchase is logged in under 10 seconds.
+- A backup exported from the old app imports with every item present and
+  the same "safe to spend" figure.
+- The web app installs, works offline, and an installed old copy updates
+  to it without a blank screen.
+- All screens work at 200% text on a 360×640 phone, in light and dark.
