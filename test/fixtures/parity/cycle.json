@@ -1,0 +1,6248 @@
+{
+  "nextPayday": [
+    {
+      "date": "2026-01-01",
+      "frequency": "monthly",
+      "next": "2026-02-01"
+    },
+    {
+      "date": "2026-01-14",
+      "frequency": "monthly",
+      "next": "2026-02-14"
+    },
+    {
+      "date": "2026-01-15",
+      "frequency": "monthly",
+      "next": "2026-02-15"
+    },
+    {
+      "date": "2026-01-30",
+      "frequency": "monthly",
+      "next": "2026-02-28"
+    },
+    {
+      "date": "2026-01-31",
+      "frequency": "monthly",
+      "next": "2026-02-28"
+    },
+    {
+      "date": "2026-02-28",
+      "frequency": "monthly",
+      "next": "2026-03-28"
+    },
+    {
+      "date": "2028-02-29",
+      "frequency": "monthly",
+      "next": "2028-03-29"
+    },
+    {
+      "date": "2026-12-31",
+      "frequency": "monthly",
+      "next": "2027-01-31"
+    },
+    {
+      "date": "2026-12-15",
+      "frequency": "monthly",
+      "next": "2027-01-15"
+    },
+    {
+      "date": "2026-01-01",
+      "frequency": "twice-monthly",
+      "next": "2026-01-15"
+    },
+    {
+      "date": "2026-01-14",
+      "frequency": "twice-monthly",
+      "next": "2026-01-15"
+    },
+    {
+      "date": "2026-01-15",
+      "frequency": "twice-monthly",
+      "next": "2026-01-31"
+    },
+    {
+      "date": "2026-01-30",
+      "frequency": "twice-monthly",
+      "next": "2026-01-31"
+    },
+    {
+      "date": "2026-01-31",
+      "frequency": "twice-monthly",
+      "next": "2026-02-15"
+    },
+    {
+      "date": "2026-02-28",
+      "frequency": "twice-monthly",
+      "next": "2026-03-15"
+    },
+    {
+      "date": "2028-02-29",
+      "frequency": "twice-monthly",
+      "next": "2028-03-15"
+    },
+    {
+      "date": "2026-12-31",
+      "frequency": "twice-monthly",
+      "next": "2027-01-15"
+    },
+    {
+      "date": "2026-12-15",
+      "frequency": "twice-monthly",
+      "next": "2026-12-31"
+    },
+    {
+      "date": "2026-01-01",
+      "frequency": "fortnightly",
+      "next": "2026-01-15"
+    },
+    {
+      "date": "2026-01-14",
+      "frequency": "fortnightly",
+      "next": "2026-01-28"
+    },
+    {
+      "date": "2026-01-15",
+      "frequency": "fortnightly",
+      "next": "2026-01-29"
+    },
+    {
+      "date": "2026-01-30",
+      "frequency": "fortnightly",
+      "next": "2026-02-13"
+    },
+    {
+      "date": "2026-01-31",
+      "frequency": "fortnightly",
+      "next": "2026-02-14"
+    },
+    {
+      "date": "2026-02-28",
+      "frequency": "fortnightly",
+      "next": "2026-03-14"
+    },
+    {
+      "date": "2028-02-29",
+      "frequency": "fortnightly",
+      "next": "2028-03-14"
+    },
+    {
+      "date": "2026-12-31",
+      "frequency": "fortnightly",
+      "next": "2027-01-14"
+    },
+    {
+      "date": "2026-12-15",
+      "frequency": "fortnightly",
+      "next": "2026-12-29"
+    },
+    {
+      "date": "2026-01-01",
+      "frequency": "weekly",
+      "next": "2026-01-08"
+    },
+    {
+      "date": "2026-01-14",
+      "frequency": "weekly",
+      "next": "2026-01-21"
+    },
+    {
+      "date": "2026-01-15",
+      "frequency": "weekly",
+      "next": "2026-01-22"
+    },
+    {
+      "date": "2026-01-30",
+      "frequency": "weekly",
+      "next": "2026-02-06"
+    },
+    {
+      "date": "2026-01-31",
+      "frequency": "weekly",
+      "next": "2026-02-07"
+    },
+    {
+      "date": "2026-02-28",
+      "frequency": "weekly",
+      "next": "2026-03-07"
+    },
+    {
+      "date": "2028-02-29",
+      "frequency": "weekly",
+      "next": "2028-03-07"
+    },
+    {
+      "date": "2026-12-31",
+      "frequency": "weekly",
+      "next": "2027-01-07"
+    },
+    {
+      "date": "2026-12-15",
+      "frequency": "weekly",
+      "next": "2026-12-22"
+    }
+  ],
+  "scenarios": [
+    {
+      "reserveBills": true,
+      "balance": 87300,
+      "start": {
+        "schemaVersion": 4,
+        "income": 120000.5,
+        "recurring": [
+          {
+            "id": "rent",
+            "name": "Rent",
+            "amount": 45000,
+            "dayOfMonth": 1,
+            "note": ""
+          },
+          {
+            "id": "gym",
+            "name": "Gym",
+            "amount": 3500.25,
+            "dayOfMonth": 31,
+            "note": ""
+          },
+          {
+            "id": "water",
+            "name": "Water",
+            "amount": 800.1,
+            "dayOfMonth": "last",
+            "note": ""
+          },
+          {
+            "id": "nodate",
+            "name": "Someday",
+            "amount": 999,
+            "dayOfMonth": null,
+            "note": "whenever"
+          },
+          {
+            "id": "leap",
+            "name": "Leap",
+            "amount": 290,
+            "dayOfMonth": 29,
+            "note": ""
+          }
+        ],
+        "oneOffs": [
+          {
+            "id": "school",
+            "name": "School fees",
+            "amount": 15000,
+            "date": "2026-02-14",
+            "note": ""
+          },
+          {
+            "id": "undated",
+            "name": "Undated",
+            "amount": 100,
+            "date": null,
+            "note": "soon"
+          }
+        ],
+        "debts": [
+          {
+            "id": "loan",
+            "name": "Loan",
+            "amount": 5000,
+            "dayOfMonth": 15,
+            "endDate": "2026-04-15",
+            "note": ""
+          },
+          {
+            "id": "card",
+            "name": "Card",
+            "amount": 2000.33,
+            "dayOfMonth": 30,
+            "endDate": null,
+            "note": ""
+          }
+        ],
+        "dailySpend": [
+          {
+            "id": "s1",
+            "amount": 250.1,
+            "category": "cat-food",
+            "date": "2026-02-01",
+            "note": "Lunch"
+          },
+          {
+            "id": "s2",
+            "amount": 0.2,
+            "category": "cat-transport",
+            "date": "2026-02-28",
+            "note": ""
+          },
+          {
+            "id": "s3",
+            "amount": 1200,
+            "category": "cat-food",
+            "date": "2026-03-01",
+            "note": ""
+          },
+          {
+            "id": "s4",
+            "amount": 99.99,
+            "category": "missing",
+            "date": "2025-12-31",
+            "note": ""
+          }
+        ],
+        "categories": [
+          {
+            "id": "cat-food",
+            "name": "Food & Groceries"
+          },
+          {
+            "id": "cat-transport",
+            "name": "Transport"
+          },
+          {
+            "id": "cat-bills",
+            "name": "Bills & Utilities"
+          },
+          {
+            "id": "cat-shopping",
+            "name": "Shopping"
+          },
+          {
+            "id": "cat-entertainment",
+            "name": "Entertainment"
+          },
+          {
+            "id": "cat-other",
+            "name": "Other"
+          }
+        ],
+        "paidOccurrences": [
+          {
+            "kind": "recurring",
+            "itemId": "rent",
+            "date": "2026-03-01"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "op": "configure",
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s2",
+                "amount": 0.2,
+                "category": "cat-transport",
+                "date": "2026-02-28",
+                "note": ""
+              },
+              {
+                "id": "s3",
+                "amount": 1200,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              }
+            ],
+            "obol": {
+              "start": "2026-02-27",
+              "nextPayday": "2026-03-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 87300,
+              "reserveBills": true,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s2": 0.2,
+                "s3": 1200,
+                "s4": 99.99
+              },
+              "received": [],
+              "payments": [],
+              "carried": [],
+              "sources": [],
+              "name": ""
+            }
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-02-27",
+          "result": {
+            "balance": 87300,
+            "reserved": 11590.68,
+            "free": 75709.32,
+            "days": 29,
+            "daily": 2610.67,
+            "safe": 2610.67,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-02-28",
+          "result": {
+            "balance": 87300,
+            "reserved": 11590.68,
+            "free": 75709.32,
+            "days": 28,
+            "daily": 2703.91,
+            "safe": 2703.71,
+            "spentToday": 0.2,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-03-01",
+          "result": {
+            "balance": 87300,
+            "reserved": 11590.68,
+            "free": 75709.32,
+            "days": 27,
+            "daily": 2848.49,
+            "safe": 1648.49,
+            "spentToday": 1200,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-03-27",
+          "result": {
+            "balance": 87300,
+            "reserved": 11590.68,
+            "free": 75709.32,
+            "days": 1,
+            "daily": 75709.32,
+            "safe": 75709.32,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-03-28",
+          "result": {
+            "balance": 87300,
+            "reserved": 11590.68,
+            "free": 75709.32,
+            "days": 1,
+            "daily": 75709.32,
+            "safe": 75709.32,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": true
+          }
+        },
+        {
+          "op": "edit-spend",
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s3",
+                "amount": 1500,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              },
+              {
+                "id": "new1",
+                "amount": 333.33,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              }
+            ],
+            "obol": {
+              "start": "2026-02-27",
+              "nextPayday": "2026-03-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 87300,
+              "reserveBills": true,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s2": 0.2,
+                "s3": 1200,
+                "s4": 99.99
+              },
+              "received": [],
+              "payments": [],
+              "carried": [],
+              "sources": [],
+              "name": ""
+            }
+          },
+          "result": {
+            "balance": 86666.87,
+            "reserved": 11590.68,
+            "free": 75076.19,
+            "days": 27,
+            "daily": 2848.5,
+            "safe": 1015.17,
+            "spentToday": 1833.33,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "pay",
+          "bill": {
+            "key": "recurring:gym:2026-02-28",
+            "id": "gym",
+            "kind": "recurring",
+            "name": "Gym",
+            "amount": 3500.25,
+            "date": "2026-02-28"
+          },
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s3",
+                "amount": 1500,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              },
+              {
+                "id": "new1",
+                "amount": 333.33,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              },
+              {
+                "kind": "recurring",
+                "itemId": "gym",
+                "date": "2026-02-28"
+              }
+            ],
+            "obol": {
+              "start": "2026-02-27",
+              "nextPayday": "2026-03-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 87300,
+              "reserveBills": true,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s2": 0.2,
+                "s3": 1200,
+                "s4": 99.99
+              },
+              "received": [],
+              "payments": [
+                {
+                  "key": "recurring:gym:2026-02-28",
+                  "amount": 3500.25,
+                  "date": "2026-03-01"
+                }
+              ],
+              "carried": [],
+              "sources": [],
+              "name": ""
+            }
+          },
+          "result": {
+            "balance": 83166.62,
+            "reserved": 8090.43,
+            "free": 75076.19,
+            "days": 27,
+            "daily": 2848.5,
+            "safe": 1015.17,
+            "spentToday": 1833.33,
+            "bills": [
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "receive",
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s3",
+                "amount": 1500,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              },
+              {
+                "id": "new1",
+                "amount": 333.33,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              },
+              {
+                "kind": "recurring",
+                "itemId": "gym",
+                "date": "2026-02-28"
+              }
+            ],
+            "obol": {
+              "start": "2026-02-27",
+              "nextPayday": "2026-03-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 87300,
+              "reserveBills": true,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s2": 0.2,
+                "s3": 1200,
+                "s4": 99.99
+              },
+              "received": [
+                {
+                  "id": "r1",
+                  "amount": 2500,
+                  "date": "2026-03-02",
+                  "note": ""
+                }
+              ],
+              "payments": [
+                {
+                  "key": "recurring:gym:2026-02-28",
+                  "amount": 3500.25,
+                  "date": "2026-03-01"
+                }
+              ],
+              "carried": [],
+              "sources": [],
+              "name": ""
+            }
+          },
+          "result": {
+            "balance": 85666.62,
+            "reserved": 8090.43,
+            "free": 77576.19,
+            "days": 26,
+            "daily": 2983.7,
+            "safe": 2983.7,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "rollover",
+          "date": "2026-04-02",
+          "received": 61000.5,
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s3",
+                "amount": 1500,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              },
+              {
+                "id": "new1",
+                "amount": 333.33,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              },
+              {
+                "kind": "recurring",
+                "itemId": "gym",
+                "date": "2026-02-28"
+              }
+            ],
+            "obol": {
+              "start": "2026-04-02",
+              "nextPayday": "2026-04-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 146667.12,
+              "reserveBills": true,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s3": 1500,
+                "s4": 99.99,
+                "new1": 333.33
+              },
+              "received": [],
+              "payments": [],
+              "carried": [
+                {
+                  "key": "recurring:water:2026-02-28",
+                  "id": "water",
+                  "kind": "recurring",
+                  "name": "Water",
+                  "amount": 800.1,
+                  "date": "2026-02-28"
+                },
+                {
+                  "key": "recurring:leap:2026-02-28",
+                  "id": "leap",
+                  "kind": "recurring",
+                  "name": "Leap",
+                  "amount": 290,
+                  "date": "2026-02-28"
+                },
+                {
+                  "key": "debt:card:2026-02-28",
+                  "id": "card",
+                  "kind": "debt",
+                  "name": "Card",
+                  "amount": 2000.33,
+                  "date": "2026-02-28"
+                },
+                {
+                  "key": "debt:loan:2026-03-15",
+                  "id": "loan",
+                  "kind": "debt",
+                  "name": "Loan",
+                  "amount": 5000,
+                  "date": "2026-03-15"
+                }
+              ],
+              "sources": [],
+              "name": ""
+            }
+          },
+          "result": {
+            "balance": 146667.12,
+            "reserved": 13090.43,
+            "free": 133576.69,
+            "days": 26,
+            "daily": 5137.57,
+            "safe": 5137.57,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              },
+              {
+                "key": "debt:loan:2026-04-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-04-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "configure-error",
+          "result": {
+            "error": "Choose a future payday and valid amounts."
+          }
+        }
+      ]
+    },
+    {
+      "reserveBills": true,
+      "balance": 1000,
+      "start": {
+        "schemaVersion": 4,
+        "income": 120000.5,
+        "recurring": [
+          {
+            "id": "rent",
+            "name": "Rent",
+            "amount": 45000,
+            "dayOfMonth": 1,
+            "note": ""
+          },
+          {
+            "id": "gym",
+            "name": "Gym",
+            "amount": 3500.25,
+            "dayOfMonth": 31,
+            "note": ""
+          },
+          {
+            "id": "water",
+            "name": "Water",
+            "amount": 800.1,
+            "dayOfMonth": "last",
+            "note": ""
+          },
+          {
+            "id": "nodate",
+            "name": "Someday",
+            "amount": 999,
+            "dayOfMonth": null,
+            "note": "whenever"
+          },
+          {
+            "id": "leap",
+            "name": "Leap",
+            "amount": 290,
+            "dayOfMonth": 29,
+            "note": ""
+          }
+        ],
+        "oneOffs": [
+          {
+            "id": "school",
+            "name": "School fees",
+            "amount": 15000,
+            "date": "2026-02-14",
+            "note": ""
+          },
+          {
+            "id": "undated",
+            "name": "Undated",
+            "amount": 100,
+            "date": null,
+            "note": "soon"
+          }
+        ],
+        "debts": [
+          {
+            "id": "loan",
+            "name": "Loan",
+            "amount": 5000,
+            "dayOfMonth": 15,
+            "endDate": "2026-04-15",
+            "note": ""
+          },
+          {
+            "id": "card",
+            "name": "Card",
+            "amount": 2000.33,
+            "dayOfMonth": 30,
+            "endDate": null,
+            "note": ""
+          }
+        ],
+        "dailySpend": [
+          {
+            "id": "s1",
+            "amount": 250.1,
+            "category": "cat-food",
+            "date": "2026-02-01",
+            "note": "Lunch"
+          },
+          {
+            "id": "s2",
+            "amount": 0.2,
+            "category": "cat-transport",
+            "date": "2026-02-28",
+            "note": ""
+          },
+          {
+            "id": "s3",
+            "amount": 1200,
+            "category": "cat-food",
+            "date": "2026-03-01",
+            "note": ""
+          },
+          {
+            "id": "s4",
+            "amount": 99.99,
+            "category": "missing",
+            "date": "2025-12-31",
+            "note": ""
+          }
+        ],
+        "categories": [
+          {
+            "id": "cat-food",
+            "name": "Food & Groceries"
+          },
+          {
+            "id": "cat-transport",
+            "name": "Transport"
+          },
+          {
+            "id": "cat-bills",
+            "name": "Bills & Utilities"
+          },
+          {
+            "id": "cat-shopping",
+            "name": "Shopping"
+          },
+          {
+            "id": "cat-entertainment",
+            "name": "Entertainment"
+          },
+          {
+            "id": "cat-other",
+            "name": "Other"
+          }
+        ],
+        "paidOccurrences": [
+          {
+            "kind": "recurring",
+            "itemId": "rent",
+            "date": "2026-03-01"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "op": "configure",
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s2",
+                "amount": 0.2,
+                "category": "cat-transport",
+                "date": "2026-02-28",
+                "note": ""
+              },
+              {
+                "id": "s3",
+                "amount": 1200,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              }
+            ],
+            "obol": {
+              "start": "2026-02-27",
+              "nextPayday": "2026-03-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 1000,
+              "reserveBills": true,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s2": 0.2,
+                "s3": 1200,
+                "s4": 99.99
+              },
+              "received": [],
+              "payments": [],
+              "carried": [],
+              "sources": [],
+              "name": ""
+            }
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-02-27",
+          "result": {
+            "balance": 1000,
+            "reserved": 11590.68,
+            "free": -10590.68,
+            "days": 29,
+            "daily": -365.2,
+            "safe": -365.2,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-02-28",
+          "result": {
+            "balance": 1000,
+            "reserved": 11590.68,
+            "free": -10590.68,
+            "days": 28,
+            "daily": -378.23,
+            "safe": -378.43,
+            "spentToday": 0.2,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-03-01",
+          "result": {
+            "balance": 1000,
+            "reserved": 11590.68,
+            "free": -10590.68,
+            "days": 27,
+            "daily": -347.8,
+            "safe": -1547.8,
+            "spentToday": 1200,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-03-27",
+          "result": {
+            "balance": 1000,
+            "reserved": 11590.68,
+            "free": -10590.68,
+            "days": 1,
+            "daily": -10590.68,
+            "safe": -10590.68,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-03-28",
+          "result": {
+            "balance": 1000,
+            "reserved": 11590.68,
+            "free": -10590.68,
+            "days": 1,
+            "daily": -10590.68,
+            "safe": -10590.68,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": true
+          }
+        },
+        {
+          "op": "edit-spend",
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s3",
+                "amount": 1500,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              },
+              {
+                "id": "new1",
+                "amount": 333.33,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              }
+            ],
+            "obol": {
+              "start": "2026-02-27",
+              "nextPayday": "2026-03-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 1000,
+              "reserveBills": true,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s2": 0.2,
+                "s3": 1200,
+                "s4": 99.99
+              },
+              "received": [],
+              "payments": [],
+              "carried": [],
+              "sources": [],
+              "name": ""
+            }
+          },
+          "result": {
+            "balance": 366.87,
+            "reserved": 11590.68,
+            "free": -11223.81,
+            "days": 27,
+            "daily": -347.8,
+            "safe": -2181.13,
+            "spentToday": 1833.33,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "pay",
+          "bill": {
+            "key": "recurring:gym:2026-02-28",
+            "id": "gym",
+            "kind": "recurring",
+            "name": "Gym",
+            "amount": 3500.25,
+            "date": "2026-02-28"
+          },
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s3",
+                "amount": 1500,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              },
+              {
+                "id": "new1",
+                "amount": 333.33,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              },
+              {
+                "kind": "recurring",
+                "itemId": "gym",
+                "date": "2026-02-28"
+              }
+            ],
+            "obol": {
+              "start": "2026-02-27",
+              "nextPayday": "2026-03-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 1000,
+              "reserveBills": true,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s2": 0.2,
+                "s3": 1200,
+                "s4": 99.99
+              },
+              "received": [],
+              "payments": [
+                {
+                  "key": "recurring:gym:2026-02-28",
+                  "amount": 3500.25,
+                  "date": "2026-03-01"
+                }
+              ],
+              "carried": [],
+              "sources": [],
+              "name": ""
+            }
+          },
+          "result": {
+            "balance": -3133.38,
+            "reserved": 8090.43,
+            "free": -11223.81,
+            "days": 27,
+            "daily": -347.8,
+            "safe": -2181.13,
+            "spentToday": 1833.33,
+            "bills": [
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "receive",
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s3",
+                "amount": 1500,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              },
+              {
+                "id": "new1",
+                "amount": 333.33,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              },
+              {
+                "kind": "recurring",
+                "itemId": "gym",
+                "date": "2026-02-28"
+              }
+            ],
+            "obol": {
+              "start": "2026-02-27",
+              "nextPayday": "2026-03-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 1000,
+              "reserveBills": true,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s2": 0.2,
+                "s3": 1200,
+                "s4": 99.99
+              },
+              "received": [
+                {
+                  "id": "r1",
+                  "amount": 2500,
+                  "date": "2026-03-02",
+                  "note": ""
+                }
+              ],
+              "payments": [
+                {
+                  "key": "recurring:gym:2026-02-28",
+                  "amount": 3500.25,
+                  "date": "2026-03-01"
+                }
+              ],
+              "carried": [],
+              "sources": [],
+              "name": ""
+            }
+          },
+          "result": {
+            "balance": -633.38,
+            "reserved": 8090.43,
+            "free": -8723.81,
+            "days": 26,
+            "daily": -335.53,
+            "safe": -335.53,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "rollover",
+          "date": "2026-04-02",
+          "received": 61000.5,
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s3",
+                "amount": 1500,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              },
+              {
+                "id": "new1",
+                "amount": 333.33,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              },
+              {
+                "kind": "recurring",
+                "itemId": "gym",
+                "date": "2026-02-28"
+              }
+            ],
+            "obol": {
+              "start": "2026-04-02",
+              "nextPayday": "2026-04-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 60367.12,
+              "reserveBills": true,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s3": 1500,
+                "s4": 99.99,
+                "new1": 333.33
+              },
+              "received": [],
+              "payments": [],
+              "carried": [
+                {
+                  "key": "recurring:water:2026-02-28",
+                  "id": "water",
+                  "kind": "recurring",
+                  "name": "Water",
+                  "amount": 800.1,
+                  "date": "2026-02-28"
+                },
+                {
+                  "key": "recurring:leap:2026-02-28",
+                  "id": "leap",
+                  "kind": "recurring",
+                  "name": "Leap",
+                  "amount": 290,
+                  "date": "2026-02-28"
+                },
+                {
+                  "key": "debt:card:2026-02-28",
+                  "id": "card",
+                  "kind": "debt",
+                  "name": "Card",
+                  "amount": 2000.33,
+                  "date": "2026-02-28"
+                },
+                {
+                  "key": "debt:loan:2026-03-15",
+                  "id": "loan",
+                  "kind": "debt",
+                  "name": "Loan",
+                  "amount": 5000,
+                  "date": "2026-03-15"
+                }
+              ],
+              "sources": [],
+              "name": ""
+            }
+          },
+          "result": {
+            "balance": 60367.12,
+            "reserved": 13090.43,
+            "free": 47276.69,
+            "days": 26,
+            "daily": 1818.33,
+            "safe": 1818.33,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              },
+              {
+                "key": "debt:loan:2026-04-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-04-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "configure-error",
+          "result": {
+            "error": "Choose a future payday and valid amounts."
+          }
+        }
+      ]
+    },
+    {
+      "reserveBills": false,
+      "balance": 87300,
+      "start": {
+        "schemaVersion": 4,
+        "income": 120000.5,
+        "recurring": [
+          {
+            "id": "rent",
+            "name": "Rent",
+            "amount": 45000,
+            "dayOfMonth": 1,
+            "note": ""
+          },
+          {
+            "id": "gym",
+            "name": "Gym",
+            "amount": 3500.25,
+            "dayOfMonth": 31,
+            "note": ""
+          },
+          {
+            "id": "water",
+            "name": "Water",
+            "amount": 800.1,
+            "dayOfMonth": "last",
+            "note": ""
+          },
+          {
+            "id": "nodate",
+            "name": "Someday",
+            "amount": 999,
+            "dayOfMonth": null,
+            "note": "whenever"
+          },
+          {
+            "id": "leap",
+            "name": "Leap",
+            "amount": 290,
+            "dayOfMonth": 29,
+            "note": ""
+          }
+        ],
+        "oneOffs": [
+          {
+            "id": "school",
+            "name": "School fees",
+            "amount": 15000,
+            "date": "2026-02-14",
+            "note": ""
+          },
+          {
+            "id": "undated",
+            "name": "Undated",
+            "amount": 100,
+            "date": null,
+            "note": "soon"
+          }
+        ],
+        "debts": [
+          {
+            "id": "loan",
+            "name": "Loan",
+            "amount": 5000,
+            "dayOfMonth": 15,
+            "endDate": "2026-04-15",
+            "note": ""
+          },
+          {
+            "id": "card",
+            "name": "Card",
+            "amount": 2000.33,
+            "dayOfMonth": 30,
+            "endDate": null,
+            "note": ""
+          }
+        ],
+        "dailySpend": [
+          {
+            "id": "s1",
+            "amount": 250.1,
+            "category": "cat-food",
+            "date": "2026-02-01",
+            "note": "Lunch"
+          },
+          {
+            "id": "s2",
+            "amount": 0.2,
+            "category": "cat-transport",
+            "date": "2026-02-28",
+            "note": ""
+          },
+          {
+            "id": "s3",
+            "amount": 1200,
+            "category": "cat-food",
+            "date": "2026-03-01",
+            "note": ""
+          },
+          {
+            "id": "s4",
+            "amount": 99.99,
+            "category": "missing",
+            "date": "2025-12-31",
+            "note": ""
+          }
+        ],
+        "categories": [
+          {
+            "id": "cat-food",
+            "name": "Food & Groceries"
+          },
+          {
+            "id": "cat-transport",
+            "name": "Transport"
+          },
+          {
+            "id": "cat-bills",
+            "name": "Bills & Utilities"
+          },
+          {
+            "id": "cat-shopping",
+            "name": "Shopping"
+          },
+          {
+            "id": "cat-entertainment",
+            "name": "Entertainment"
+          },
+          {
+            "id": "cat-other",
+            "name": "Other"
+          }
+        ],
+        "paidOccurrences": [
+          {
+            "kind": "recurring",
+            "itemId": "rent",
+            "date": "2026-03-01"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "op": "configure",
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s2",
+                "amount": 0.2,
+                "category": "cat-transport",
+                "date": "2026-02-28",
+                "note": ""
+              },
+              {
+                "id": "s3",
+                "amount": 1200,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              }
+            ],
+            "obol": {
+              "start": "2026-02-27",
+              "nextPayday": "2026-03-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 87300,
+              "reserveBills": false,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s2": 0.2,
+                "s3": 1200,
+                "s4": 99.99
+              },
+              "received": [],
+              "payments": [],
+              "carried": [],
+              "sources": [],
+              "name": ""
+            }
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-02-27",
+          "result": {
+            "balance": 87300,
+            "reserved": 0,
+            "free": 87300,
+            "days": 29,
+            "daily": 3010.34,
+            "safe": 3010.34,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-02-28",
+          "result": {
+            "balance": 87300,
+            "reserved": 0,
+            "free": 87300,
+            "days": 28,
+            "daily": 3117.86,
+            "safe": 3117.66,
+            "spentToday": 0.2,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-03-01",
+          "result": {
+            "balance": 87300,
+            "reserved": 0,
+            "free": 87300,
+            "days": 27,
+            "daily": 3277.78,
+            "safe": 2077.78,
+            "spentToday": 1200,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-03-27",
+          "result": {
+            "balance": 87300,
+            "reserved": 0,
+            "free": 87300,
+            "days": 1,
+            "daily": 87300,
+            "safe": 87300,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-03-28",
+          "result": {
+            "balance": 87300,
+            "reserved": 0,
+            "free": 87300,
+            "days": 1,
+            "daily": 87300,
+            "safe": 87300,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": true
+          }
+        },
+        {
+          "op": "edit-spend",
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s3",
+                "amount": 1500,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              },
+              {
+                "id": "new1",
+                "amount": 333.33,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              }
+            ],
+            "obol": {
+              "start": "2026-02-27",
+              "nextPayday": "2026-03-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 87300,
+              "reserveBills": false,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s2": 0.2,
+                "s3": 1200,
+                "s4": 99.99
+              },
+              "received": [],
+              "payments": [],
+              "carried": [],
+              "sources": [],
+              "name": ""
+            }
+          },
+          "result": {
+            "balance": 86666.87,
+            "reserved": 0,
+            "free": 86666.87,
+            "days": 27,
+            "daily": 3277.79,
+            "safe": 1444.46,
+            "spentToday": 1833.33,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "pay",
+          "bill": {
+            "key": "recurring:gym:2026-02-28",
+            "id": "gym",
+            "kind": "recurring",
+            "name": "Gym",
+            "amount": 3500.25,
+            "date": "2026-02-28"
+          },
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s3",
+                "amount": 1500,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              },
+              {
+                "id": "new1",
+                "amount": 333.33,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              },
+              {
+                "kind": "recurring",
+                "itemId": "gym",
+                "date": "2026-02-28"
+              }
+            ],
+            "obol": {
+              "start": "2026-02-27",
+              "nextPayday": "2026-03-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 87300,
+              "reserveBills": false,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s2": 0.2,
+                "s3": 1200,
+                "s4": 99.99
+              },
+              "received": [],
+              "payments": [
+                {
+                  "key": "recurring:gym:2026-02-28",
+                  "amount": 0,
+                  "date": "2026-03-01"
+                }
+              ],
+              "carried": [],
+              "sources": [],
+              "name": ""
+            }
+          },
+          "result": {
+            "balance": 86666.87,
+            "reserved": 0,
+            "free": 86666.87,
+            "days": 27,
+            "daily": 3277.79,
+            "safe": 1444.46,
+            "spentToday": 1833.33,
+            "bills": [
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "receive",
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s3",
+                "amount": 1500,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              },
+              {
+                "id": "new1",
+                "amount": 333.33,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              },
+              {
+                "kind": "recurring",
+                "itemId": "gym",
+                "date": "2026-02-28"
+              }
+            ],
+            "obol": {
+              "start": "2026-02-27",
+              "nextPayday": "2026-03-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 87300,
+              "reserveBills": false,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s2": 0.2,
+                "s3": 1200,
+                "s4": 99.99
+              },
+              "received": [
+                {
+                  "id": "r1",
+                  "amount": 2500,
+                  "date": "2026-03-02",
+                  "note": ""
+                }
+              ],
+              "payments": [
+                {
+                  "key": "recurring:gym:2026-02-28",
+                  "amount": 0,
+                  "date": "2026-03-01"
+                }
+              ],
+              "carried": [],
+              "sources": [],
+              "name": ""
+            }
+          },
+          "result": {
+            "balance": 89166.87,
+            "reserved": 0,
+            "free": 89166.87,
+            "days": 26,
+            "daily": 3429.5,
+            "safe": 3429.5,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "rollover",
+          "date": "2026-04-02",
+          "received": 61000.5,
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s3",
+                "amount": 1500,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              },
+              {
+                "id": "new1",
+                "amount": 333.33,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              },
+              {
+                "kind": "recurring",
+                "itemId": "gym",
+                "date": "2026-02-28"
+              }
+            ],
+            "obol": {
+              "start": "2026-04-02",
+              "nextPayday": "2026-04-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 150167.37,
+              "reserveBills": false,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s3": 1500,
+                "s4": 99.99,
+                "new1": 333.33
+              },
+              "received": [],
+              "payments": [],
+              "carried": [
+                {
+                  "key": "recurring:water:2026-02-28",
+                  "id": "water",
+                  "kind": "recurring",
+                  "name": "Water",
+                  "amount": 800.1,
+                  "date": "2026-02-28"
+                },
+                {
+                  "key": "recurring:leap:2026-02-28",
+                  "id": "leap",
+                  "kind": "recurring",
+                  "name": "Leap",
+                  "amount": 290,
+                  "date": "2026-02-28"
+                },
+                {
+                  "key": "debt:card:2026-02-28",
+                  "id": "card",
+                  "kind": "debt",
+                  "name": "Card",
+                  "amount": 2000.33,
+                  "date": "2026-02-28"
+                },
+                {
+                  "key": "debt:loan:2026-03-15",
+                  "id": "loan",
+                  "kind": "debt",
+                  "name": "Loan",
+                  "amount": 5000,
+                  "date": "2026-03-15"
+                }
+              ],
+              "sources": [],
+              "name": ""
+            }
+          },
+          "result": {
+            "balance": 150167.37,
+            "reserved": 0,
+            "free": 150167.37,
+            "days": 26,
+            "daily": 5775.67,
+            "safe": 5775.67,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              },
+              {
+                "key": "debt:loan:2026-04-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-04-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "configure-error",
+          "result": {
+            "error": "Choose a future payday and valid amounts."
+          }
+        }
+      ]
+    },
+    {
+      "reserveBills": false,
+      "balance": 1000,
+      "start": {
+        "schemaVersion": 4,
+        "income": 120000.5,
+        "recurring": [
+          {
+            "id": "rent",
+            "name": "Rent",
+            "amount": 45000,
+            "dayOfMonth": 1,
+            "note": ""
+          },
+          {
+            "id": "gym",
+            "name": "Gym",
+            "amount": 3500.25,
+            "dayOfMonth": 31,
+            "note": ""
+          },
+          {
+            "id": "water",
+            "name": "Water",
+            "amount": 800.1,
+            "dayOfMonth": "last",
+            "note": ""
+          },
+          {
+            "id": "nodate",
+            "name": "Someday",
+            "amount": 999,
+            "dayOfMonth": null,
+            "note": "whenever"
+          },
+          {
+            "id": "leap",
+            "name": "Leap",
+            "amount": 290,
+            "dayOfMonth": 29,
+            "note": ""
+          }
+        ],
+        "oneOffs": [
+          {
+            "id": "school",
+            "name": "School fees",
+            "amount": 15000,
+            "date": "2026-02-14",
+            "note": ""
+          },
+          {
+            "id": "undated",
+            "name": "Undated",
+            "amount": 100,
+            "date": null,
+            "note": "soon"
+          }
+        ],
+        "debts": [
+          {
+            "id": "loan",
+            "name": "Loan",
+            "amount": 5000,
+            "dayOfMonth": 15,
+            "endDate": "2026-04-15",
+            "note": ""
+          },
+          {
+            "id": "card",
+            "name": "Card",
+            "amount": 2000.33,
+            "dayOfMonth": 30,
+            "endDate": null,
+            "note": ""
+          }
+        ],
+        "dailySpend": [
+          {
+            "id": "s1",
+            "amount": 250.1,
+            "category": "cat-food",
+            "date": "2026-02-01",
+            "note": "Lunch"
+          },
+          {
+            "id": "s2",
+            "amount": 0.2,
+            "category": "cat-transport",
+            "date": "2026-02-28",
+            "note": ""
+          },
+          {
+            "id": "s3",
+            "amount": 1200,
+            "category": "cat-food",
+            "date": "2026-03-01",
+            "note": ""
+          },
+          {
+            "id": "s4",
+            "amount": 99.99,
+            "category": "missing",
+            "date": "2025-12-31",
+            "note": ""
+          }
+        ],
+        "categories": [
+          {
+            "id": "cat-food",
+            "name": "Food & Groceries"
+          },
+          {
+            "id": "cat-transport",
+            "name": "Transport"
+          },
+          {
+            "id": "cat-bills",
+            "name": "Bills & Utilities"
+          },
+          {
+            "id": "cat-shopping",
+            "name": "Shopping"
+          },
+          {
+            "id": "cat-entertainment",
+            "name": "Entertainment"
+          },
+          {
+            "id": "cat-other",
+            "name": "Other"
+          }
+        ],
+        "paidOccurrences": [
+          {
+            "kind": "recurring",
+            "itemId": "rent",
+            "date": "2026-03-01"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "op": "configure",
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s2",
+                "amount": 0.2,
+                "category": "cat-transport",
+                "date": "2026-02-28",
+                "note": ""
+              },
+              {
+                "id": "s3",
+                "amount": 1200,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              }
+            ],
+            "obol": {
+              "start": "2026-02-27",
+              "nextPayday": "2026-03-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 1000,
+              "reserveBills": false,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s2": 0.2,
+                "s3": 1200,
+                "s4": 99.99
+              },
+              "received": [],
+              "payments": [],
+              "carried": [],
+              "sources": [],
+              "name": ""
+            }
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-02-27",
+          "result": {
+            "balance": 1000,
+            "reserved": 0,
+            "free": 1000,
+            "days": 29,
+            "daily": 34.48,
+            "safe": 34.48,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-02-28",
+          "result": {
+            "balance": 1000,
+            "reserved": 0,
+            "free": 1000,
+            "days": 28,
+            "daily": 35.72,
+            "safe": 35.52,
+            "spentToday": 0.2,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-03-01",
+          "result": {
+            "balance": 1000,
+            "reserved": 0,
+            "free": 1000,
+            "days": 27,
+            "daily": 81.48,
+            "safe": -1118.52,
+            "spentToday": 1200,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-03-27",
+          "result": {
+            "balance": 1000,
+            "reserved": 0,
+            "free": 1000,
+            "days": 1,
+            "daily": 1000,
+            "safe": 1000,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "allowance",
+          "date": "2026-03-28",
+          "result": {
+            "balance": 1000,
+            "reserved": 0,
+            "free": 1000,
+            "days": 1,
+            "daily": 1000,
+            "safe": 1000,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": true
+          }
+        },
+        {
+          "op": "edit-spend",
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s3",
+                "amount": 1500,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              },
+              {
+                "id": "new1",
+                "amount": 333.33,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              }
+            ],
+            "obol": {
+              "start": "2026-02-27",
+              "nextPayday": "2026-03-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 1000,
+              "reserveBills": false,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s2": 0.2,
+                "s3": 1200,
+                "s4": 99.99
+              },
+              "received": [],
+              "payments": [],
+              "carried": [],
+              "sources": [],
+              "name": ""
+            }
+          },
+          "result": {
+            "balance": 366.87,
+            "reserved": 0,
+            "free": 366.87,
+            "days": 27,
+            "daily": 81.49,
+            "safe": -1751.84,
+            "spentToday": 1833.33,
+            "bills": [
+              {
+                "key": "recurring:gym:2026-02-28",
+                "id": "gym",
+                "kind": "recurring",
+                "name": "Gym",
+                "amount": 3500.25,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "pay",
+          "bill": {
+            "key": "recurring:gym:2026-02-28",
+            "id": "gym",
+            "kind": "recurring",
+            "name": "Gym",
+            "amount": 3500.25,
+            "date": "2026-02-28"
+          },
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s3",
+                "amount": 1500,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              },
+              {
+                "id": "new1",
+                "amount": 333.33,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              },
+              {
+                "kind": "recurring",
+                "itemId": "gym",
+                "date": "2026-02-28"
+              }
+            ],
+            "obol": {
+              "start": "2026-02-27",
+              "nextPayday": "2026-03-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 1000,
+              "reserveBills": false,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s2": 0.2,
+                "s3": 1200,
+                "s4": 99.99
+              },
+              "received": [],
+              "payments": [
+                {
+                  "key": "recurring:gym:2026-02-28",
+                  "amount": 0,
+                  "date": "2026-03-01"
+                }
+              ],
+              "carried": [],
+              "sources": [],
+              "name": ""
+            }
+          },
+          "result": {
+            "balance": 366.87,
+            "reserved": 0,
+            "free": 366.87,
+            "days": 27,
+            "daily": 81.49,
+            "safe": -1751.84,
+            "spentToday": 1833.33,
+            "bills": [
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "receive",
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s3",
+                "amount": 1500,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              },
+              {
+                "id": "new1",
+                "amount": 333.33,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              },
+              {
+                "kind": "recurring",
+                "itemId": "gym",
+                "date": "2026-02-28"
+              }
+            ],
+            "obol": {
+              "start": "2026-02-27",
+              "nextPayday": "2026-03-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 1000,
+              "reserveBills": false,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s2": 0.2,
+                "s3": 1200,
+                "s4": 99.99
+              },
+              "received": [
+                {
+                  "id": "r1",
+                  "amount": 2500,
+                  "date": "2026-03-02",
+                  "note": ""
+                }
+              ],
+              "payments": [
+                {
+                  "key": "recurring:gym:2026-02-28",
+                  "amount": 0,
+                  "date": "2026-03-01"
+                }
+              ],
+              "carried": [],
+              "sources": [],
+              "name": ""
+            }
+          },
+          "result": {
+            "balance": 2866.87,
+            "reserved": 0,
+            "free": 2866.87,
+            "days": 26,
+            "daily": 110.26,
+            "safe": 110.26,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "rollover",
+          "date": "2026-04-02",
+          "received": 61000.5,
+          "state": {
+            "schemaVersion": 4,
+            "income": 120000.5,
+            "recurring": [
+              {
+                "id": "rent",
+                "name": "Rent",
+                "amount": 45000,
+                "dayOfMonth": 1,
+                "note": ""
+              },
+              {
+                "id": "gym",
+                "name": "Gym",
+                "amount": 3500.25,
+                "dayOfMonth": 31,
+                "note": ""
+              },
+              {
+                "id": "water",
+                "name": "Water",
+                "amount": 800.1,
+                "dayOfMonth": "last",
+                "note": ""
+              },
+              {
+                "id": "nodate",
+                "name": "Someday",
+                "amount": 999,
+                "dayOfMonth": null,
+                "note": "whenever"
+              },
+              {
+                "id": "leap",
+                "name": "Leap",
+                "amount": 290,
+                "dayOfMonth": 29,
+                "note": ""
+              }
+            ],
+            "oneOffs": [
+              {
+                "id": "school",
+                "name": "School fees",
+                "amount": 15000,
+                "date": "2026-02-14",
+                "note": ""
+              },
+              {
+                "id": "undated",
+                "name": "Undated",
+                "amount": 100,
+                "date": null,
+                "note": "soon"
+              }
+            ],
+            "debts": [
+              {
+                "id": "loan",
+                "name": "Loan",
+                "amount": 5000,
+                "dayOfMonth": 15,
+                "endDate": "2026-04-15",
+                "note": ""
+              },
+              {
+                "id": "card",
+                "name": "Card",
+                "amount": 2000.33,
+                "dayOfMonth": 30,
+                "endDate": null,
+                "note": ""
+              }
+            ],
+            "dailySpend": [
+              {
+                "id": "s1",
+                "amount": 250.1,
+                "category": "cat-food",
+                "date": "2026-02-01",
+                "note": "Lunch"
+              },
+              {
+                "id": "s3",
+                "amount": 1500,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              },
+              {
+                "id": "s4",
+                "amount": 99.99,
+                "category": "missing",
+                "date": "2025-12-31",
+                "note": ""
+              },
+              {
+                "id": "new1",
+                "amount": 333.33,
+                "category": "cat-food",
+                "date": "2026-03-01",
+                "note": ""
+              }
+            ],
+            "categories": [
+              {
+                "id": "cat-food",
+                "name": "Food & Groceries"
+              },
+              {
+                "id": "cat-transport",
+                "name": "Transport"
+              },
+              {
+                "id": "cat-bills",
+                "name": "Bills & Utilities"
+              },
+              {
+                "id": "cat-shopping",
+                "name": "Shopping"
+              },
+              {
+                "id": "cat-entertainment",
+                "name": "Entertainment"
+              },
+              {
+                "id": "cat-other",
+                "name": "Other"
+              }
+            ],
+            "paidOccurrences": [
+              {
+                "kind": "recurring",
+                "itemId": "rent",
+                "date": "2026-03-01"
+              },
+              {
+                "kind": "recurring",
+                "itemId": "gym",
+                "date": "2026-02-28"
+              }
+            ],
+            "obol": {
+              "start": "2026-04-02",
+              "nextPayday": "2026-04-28",
+              "frequency": "monthly",
+              "expectedIncome": 60000,
+              "openingBalance": 63867.37,
+              "reserveBills": false,
+              "capturedSpend": {
+                "s1": 250.1,
+                "s3": 1500,
+                "s4": 99.99,
+                "new1": 333.33
+              },
+              "received": [],
+              "payments": [],
+              "carried": [
+                {
+                  "key": "recurring:water:2026-02-28",
+                  "id": "water",
+                  "kind": "recurring",
+                  "name": "Water",
+                  "amount": 800.1,
+                  "date": "2026-02-28"
+                },
+                {
+                  "key": "recurring:leap:2026-02-28",
+                  "id": "leap",
+                  "kind": "recurring",
+                  "name": "Leap",
+                  "amount": 290,
+                  "date": "2026-02-28"
+                },
+                {
+                  "key": "debt:card:2026-02-28",
+                  "id": "card",
+                  "kind": "debt",
+                  "name": "Card",
+                  "amount": 2000.33,
+                  "date": "2026-02-28"
+                },
+                {
+                  "key": "debt:loan:2026-03-15",
+                  "id": "loan",
+                  "kind": "debt",
+                  "name": "Loan",
+                  "amount": 5000,
+                  "date": "2026-03-15"
+                }
+              ],
+              "sources": [],
+              "name": ""
+            }
+          },
+          "result": {
+            "balance": 63867.37,
+            "reserved": 0,
+            "free": 63867.37,
+            "days": 26,
+            "daily": 2456.44,
+            "safe": 2456.44,
+            "spentToday": 0,
+            "bills": [
+              {
+                "key": "recurring:water:2026-02-28",
+                "id": "water",
+                "kind": "recurring",
+                "name": "Water",
+                "amount": 800.1,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "recurring:leap:2026-02-28",
+                "id": "leap",
+                "kind": "recurring",
+                "name": "Leap",
+                "amount": 290,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:card:2026-02-28",
+                "id": "card",
+                "kind": "debt",
+                "name": "Card",
+                "amount": 2000.33,
+                "date": "2026-02-28"
+              },
+              {
+                "key": "debt:loan:2026-03-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-03-15"
+              },
+              {
+                "key": "debt:loan:2026-04-15",
+                "id": "loan",
+                "kind": "debt",
+                "name": "Loan",
+                "amount": 5000,
+                "date": "2026-04-15"
+              }
+            ],
+            "expired": false
+          }
+        },
+        {
+          "op": "configure-error",
+          "result": {
+            "error": "Choose a future payday and valid amounts."
+          }
+        }
+      ]
+    }
+  ],
+  "evaluateAmount": [
+    {
+      "expression": "500 + 700",
+      "value": 1200
+    },
+    {
+      "expression": "10 + 2 × 3",
+      "value": 16
+    },
+    {
+      "expression": "1 / 0",
+      "value": null
+    },
+    {
+      "expression": "1 +",
+      "value": null
+    },
+    {
+      "expression": "alert(1)",
+      "value": null
+    },
+    {
+      "expression": "",
+      "value": null
+    },
+    {
+      "expression": ".5+.5",
+      "value": 1
+    },
+    {
+      "expression": "100-250",
+      "value": -150
+    },
+    {
+      "expression": "7÷2",
+      "value": 3.5
+    },
+    {
+      "expression": "3−1",
+      "value": 2
+    },
+    {
+      "expression": "1e3",
+      "value": null
+    },
+    {
+      "expression": "0.1+0.2",
+      "value": 0.3
+    },
+    {
+      "expression": "12.345",
+      "value": 12.35
+    },
+    {
+      "expression": "2*3*4/5-1",
+      "value": 3.8
+    },
+    {
+      "expression": "999999999999+1",
+      "value": 1000000000000
+    },
+    {
+      "expression": "5..5",
+      "value": null
+    }
+  ]
+}

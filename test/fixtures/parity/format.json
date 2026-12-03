@@ -1,0 +1,84 @@
+{
+  "money": [
+    {
+      "amount": 0,
+      "text": "KSh 0"
+    },
+    {
+      "amount": 0,
+      "text": "KSh 0"
+    },
+    {
+      "amount": 1,
+      "text": "KSh 1"
+    },
+    {
+      "amount": 12.5,
+      "text": "KSh 12.5"
+    },
+    {
+      "amount": 1234.567,
+      "text": "KSh 1,234.57"
+    },
+    {
+      "amount": 1234.565,
+      "text": "KSh 1,234.57"
+    },
+    {
+      "amount": 0.005,
+      "text": "KSh 0.01"
+    },
+    {
+      "amount": -1234.5,
+      "text": "KSh -1,234.5"
+    },
+    {
+      "amount": 1000000,
+      "text": "KSh 1,000,000"
+    },
+    {
+      "amount": 99.999,
+      "text": "KSh 100"
+    },
+    {
+      "amount": 0.30000000000000004,
+      "text": "KSh 0.3"
+    },
+    {
+      "amount": 45000,
+      "text": "KSh 45,000"
+    }
+  ],
+  "dates": [
+    {
+      "date": "2026-01-01",
+      "short": "Thu 1 Jan",
+      "long": "Thursday 1 January",
+      "monthYear": "January 2026"
+    },
+    {
+      "date": "2026-02-28",
+      "short": "Sat 28 Feb",
+      "long": "Saturday 28 February",
+      "monthYear": "February 2026"
+    },
+    {
+      "date": "2028-02-29",
+      "short": "Tue 29 Feb",
+      "long": "Tuesday 29 February",
+      "monthYear": "February 2028"
+    },
+    {
+      "date": "2026-10-20",
+      "short": "Tue 20 Oct",
+      "long": "Tuesday 20 October",
+      "monthYear": "October 2026"
+    },
+    {
+      "date": "2026-12-31",
+      "short": "Thu 31 Dec",
+      "long": "Thursday 31 December",
+      "monthYear": "December 2026"
+    }
+  ]
+}

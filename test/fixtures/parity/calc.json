@@ -1,0 +1,343 @@
+{
+  "states": [
+    {
+      "name": "base",
+      "state": {
+        "schemaVersion": 4,
+        "income": 120000.5,
+        "recurring": [
+          {
+            "id": "rent",
+            "name": "Rent",
+            "amount": 45000,
+            "dayOfMonth": 1,
+            "note": ""
+          },
+          {
+            "id": "gym",
+            "name": "Gym",
+            "amount": 3500.25,
+            "dayOfMonth": 31,
+            "note": ""
+          },
+          {
+            "id": "water",
+            "name": "Water",
+            "amount": 800.1,
+            "dayOfMonth": "last",
+            "note": ""
+          },
+          {
+            "id": "nodate",
+            "name": "Someday",
+            "amount": 999,
+            "dayOfMonth": null,
+            "note": "whenever"
+          },
+          {
+            "id": "leap",
+            "name": "Leap",
+            "amount": 290,
+            "dayOfMonth": 29,
+            "note": ""
+          }
+        ],
+        "oneOffs": [
+          {
+            "id": "school",
+            "name": "School fees",
+            "amount": 15000,
+            "date": "2026-02-14",
+            "note": ""
+          },
+          {
+            "id": "undated",
+            "name": "Undated",
+            "amount": 100,
+            "date": null,
+            "note": "soon"
+          }
+        ],
+        "debts": [
+          {
+            "id": "loan",
+            "name": "Loan",
+            "amount": 5000,
+            "dayOfMonth": 15,
+            "endDate": "2026-04-15",
+            "note": ""
+          },
+          {
+            "id": "card",
+            "name": "Card",
+            "amount": 2000.33,
+            "dayOfMonth": 30,
+            "endDate": null,
+            "note": ""
+          }
+        ],
+        "dailySpend": [
+          {
+            "id": "s1",
+            "amount": 250.1,
+            "category": "cat-food",
+            "date": "2026-02-01",
+            "note": "Lunch"
+          },
+          {
+            "id": "s2",
+            "amount": 0.2,
+            "category": "cat-transport",
+            "date": "2026-02-28",
+            "note": ""
+          },
+          {
+            "id": "s3",
+            "amount": 1200,
+            "category": "cat-food",
+            "date": "2026-03-01",
+            "note": ""
+          },
+          {
+            "id": "s4",
+            "amount": 99.99,
+            "category": "missing",
+            "date": "2025-12-31",
+            "note": ""
+          }
+        ],
+        "categories": [
+          {
+            "id": "cat-food",
+            "name": "Food & Groceries"
+          },
+          {
+            "id": "cat-transport",
+            "name": "Transport"
+          },
+          {
+            "id": "cat-bills",
+            "name": "Bills & Utilities"
+          },
+          {
+            "id": "cat-shopping",
+            "name": "Shopping"
+          },
+          {
+            "id": "cat-entertainment",
+            "name": "Entertainment"
+          },
+          {
+            "id": "cat-other",
+            "name": "Other"
+          }
+        ],
+        "paidOccurrences": [
+          {
+            "kind": "recurring",
+            "itemId": "rent",
+            "date": "2026-03-01"
+          }
+        ]
+      },
+      "results": [
+        {
+          "today": "2025-12-31",
+          "summary": {
+            "recurringTotal": 50589.35,
+            "oneOffTotal": 15100,
+            "debtTotal": 7000.33,
+            "outflow": 72689.68,
+            "income": 120000.5,
+            "remaining": 47310.82,
+            "spentThisMonth": 99.99,
+            "remainingToSpend": 47210.83
+          }
+        },
+        {
+          "today": "2026-01-15",
+          "summary": {
+            "recurringTotal": 50589.35,
+            "oneOffTotal": 15100,
+            "debtTotal": 7000.33,
+            "outflow": 72689.68,
+            "income": 120000.5,
+            "remaining": 47310.82,
+            "spentThisMonth": 0,
+            "remainingToSpend": 47310.82
+          }
+        },
+        {
+          "today": "2026-02-01",
+          "summary": {
+            "recurringTotal": 50589.35,
+            "oneOffTotal": 15100,
+            "debtTotal": 7000.33,
+            "outflow": 72689.68,
+            "income": 120000.5,
+            "remaining": 47310.82,
+            "spentThisMonth": 250.3,
+            "remainingToSpend": 47060.52
+          }
+        },
+        {
+          "today": "2026-02-28",
+          "summary": {
+            "recurringTotal": 50589.35,
+            "oneOffTotal": 15100,
+            "debtTotal": 7000.33,
+            "outflow": 72689.68,
+            "income": 120000.5,
+            "remaining": 47310.82,
+            "spentThisMonth": 250.3,
+            "remainingToSpend": 47060.52
+          }
+        },
+        {
+          "today": "2026-03-01",
+          "summary": {
+            "recurringTotal": 50589.35,
+            "oneOffTotal": 15100,
+            "debtTotal": 7000.33,
+            "outflow": 72689.68,
+            "income": 120000.5,
+            "remaining": 47310.82,
+            "spentThisMonth": 1200,
+            "remainingToSpend": 46110.82
+          }
+        },
+        {
+          "today": "2026-03-31",
+          "summary": {
+            "recurringTotal": 50589.35,
+            "oneOffTotal": 15100,
+            "debtTotal": 7000.33,
+            "outflow": 72689.68,
+            "income": 120000.5,
+            "remaining": 47310.82,
+            "spentThisMonth": 1200,
+            "remainingToSpend": 46110.82
+          }
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "state": {
+        "schemaVersion": 4,
+        "income": 0,
+        "recurring": [],
+        "oneOffs": [],
+        "debts": [],
+        "dailySpend": [],
+        "categories": [
+          {
+            "id": "cat-food",
+            "name": "Food & Groceries"
+          },
+          {
+            "id": "cat-transport",
+            "name": "Transport"
+          },
+          {
+            "id": "cat-bills",
+            "name": "Bills & Utilities"
+          },
+          {
+            "id": "cat-shopping",
+            "name": "Shopping"
+          },
+          {
+            "id": "cat-entertainment",
+            "name": "Entertainment"
+          },
+          {
+            "id": "cat-other",
+            "name": "Other"
+          }
+        ],
+        "paidOccurrences": []
+      },
+      "results": [
+        {
+          "today": "2025-12-31",
+          "summary": {
+            "recurringTotal": 0,
+            "oneOffTotal": 0,
+            "debtTotal": 0,
+            "outflow": 0,
+            "income": 0,
+            "remaining": 0,
+            "spentThisMonth": 0,
+            "remainingToSpend": 0
+          }
+        },
+        {
+          "today": "2026-01-15",
+          "summary": {
+            "recurringTotal": 0,
+            "oneOffTotal": 0,
+            "debtTotal": 0,
+            "outflow": 0,
+            "income": 0,
+            "remaining": 0,
+            "spentThisMonth": 0,
+            "remainingToSpend": 0
+          }
+        },
+        {
+          "today": "2026-02-01",
+          "summary": {
+            "recurringTotal": 0,
+            "oneOffTotal": 0,
+            "debtTotal": 0,
+            "outflow": 0,
+            "income": 0,
+            "remaining": 0,
+            "spentThisMonth": 0,
+            "remainingToSpend": 0
+          }
+        },
+        {
+          "today": "2026-02-28",
+          "summary": {
+            "recurringTotal": 0,
+            "oneOffTotal": 0,
+            "debtTotal": 0,
+            "outflow": 0,
+            "income": 0,
+            "remaining": 0,
+            "spentThisMonth": 0,
+            "remainingToSpend": 0
+          }
+        },
+        {
+          "today": "2026-03-01",
+          "summary": {
+            "recurringTotal": 0,
+            "oneOffTotal": 0,
+            "debtTotal": 0,
+            "outflow": 0,
+            "income": 0,
+            "remaining": 0,
+            "spentThisMonth": 0,
+            "remainingToSpend": 0
+          }
+        },
+        {
+          "today": "2026-03-31",
+          "summary": {
+            "recurringTotal": 0,
+            "oneOffTotal": 0,
+            "debtTotal": 0,
+            "outflow": 0,
+            "income": 0,
+            "remaining": 0,
+            "spentThisMonth": 0,
+            "remainingToSpend": 0
+          }
+        }
+      ]
+    }
+  ]
+}

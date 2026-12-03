@@ -1,48 +1,76 @@
-# TESTING.md: Salary Planner v2.1
+# Testing Obol
 
-## Automated (run before every commit)
+## Automated (CI runs these on every push and pull request)
 
+```sh
+dart format --output=none --set-exit-if-changed lib test tool
+flutter analyze
+flutter test
 ```
-npm test
-npm run lint
-npm run typecheck
-npm run build
+
+What the suite covers:
+
+- `test/domain/parity_test.dart`: domain results identical to the old
+  TypeScript app (summary, calendar, cycle, migration, formatting), from
+  `test/fixtures/parity/`.
+- `test/domain/cycle_test.dart`: pay-cycle rules (reserving, paying,
+  undoing, rollover, editing without restarting).
+- `test/data/storage_test.dart`: empty storage; stored v1 data migrates
+  (every schema is covered by the parity fixtures); the pre-migration backup
+  is written once; corrupt or too-new data fails without writing; saves,
+  failed saves and retry; Undo; categories; paying bills inside and outside
+  the cycle; backup round trip and invalid files; theme stored apart.
+- `test/widgets/flows_test.dart`: welcome, onboarding, add expense with
+  Undo, keypad sums, drafts, marking a bill paid, calendar, plan add and
+  validation, theme, payday rollover, the save-failure banner, the wide
+  layout, the expense screen on a 360×640 phone, and no overflow at 200%
+  text on every main screen.
+- `test/widgets/contrast_test.dart`: WCAG AA for every text and background
+  pair in both themes.
+
+Use dummy data only. Never commit real figures or backup files.
+
+### Visual review
+
+`tool/screenshots_test.dart` renders the main screens with the real fonts:
+
+```sh
+FLUTTER_ROOT=$(dirname $(dirname $(which flutter))) \
+  flutter test tool/screenshots_test.dart --dart-define=OUT=/some/folder
 ```
 
-New tests required in v2.1:
-- Persistence: empty storage gives the empty state; stored v3 data loads; stored v1 data migrates and the raw backup key is written first; a corrupt value shows the error screen and leaves storage untouched; adding an item, unmounting and remounting shows the item; a failed save shows a message.
-- `lib/format.ts`: money (`KSh 1,234.5`, negatives, zero) and dates (one human format, local dates, month ends).
-- Theme: `data-theme` is applied; "system" follows `prefers-color-scheme`; the choice is stored under its own key and never inside the app data.
-- Greeting: shows the first language, swaps once, never again in the same session; instant with reduced motion.
-- Cold launch flag: plays once per fresh session only.
-- Spend: draft amount survives a tab switch; Add is disabled at 0.
-- Existing domain tests (`calc`, `calendar`, `dates`, `migrate`) must stay green and unchanged unless a data change is approved.
+## Manual checks
 
-Use dummy data only. Never commit real figures or backups.
+### Web (Chrome, then Safari on iPhone)
 
-## Manual checks on the phone (installed app)
+1. Serve a release build under `/salary-planner/` (see README) and open it.
+   No console errors.
+2. DevTools → Application: manifest has no errors; `sw.js` is active.
+3. Reload once, go offline, reload again: the app opens.
+4. **Upgrade path**: with the old app installed (or its `sw.js` registered),
+   deploy the new build and open the site once. It switches to Obol without
+   a blank screen, and only the `obol-v3` cache remains.
+5. Resize narrow and wide: dock on phones, navigation rail from 840 px.
 
-Do these after Phase A0, and again before release.
+### Phone (installed web app, Android build, iOS)
 
-1. **Persistence:** add a spend, fully close the app (swipe it away), reopen. The spend is still there.
-2. **Existing data:** after upgrading from v2, income, plan items and spending are all still there and totals match.
-3. **Update path:** open the old installed version, accept "A new version is ready", and confirm it loads with no blank screen.
-4. **Offline:** turn on airplane mode, close and reopen. App loads, data shows, Inter font still renders.
-5. **Light and dark:** switch the phone theme. Both look right, the status bar colour matches, no white flash on launch.
-6. **Cold launch:** closing and reopening plays the greeting and ring once. Switching tabs does not replay it.
-7. **Reduced motion:** with the phone setting on, nothing animates.
-8. **Spend at a small screen:** amount, category chips, all 12 keys and Add are visible without scrolling on a 360 x 640 viewport. Typing the amount keeps it in view.
-9. **Backup round trip:** export, clear all data, import the file. Everything returns.
-10. **Clear all data:** the confirmation appears, Cancel does nothing, confirm resets.
-11. **Calendar:** dots on days with items, today ring, selected day, week and month views, tapping a Coming up item on Home opens that day.
-12. **Touch targets:** every control is easy to hit with a thumb, including Calendar's Month and arrows.
-
-## Manual checks on the laptop
-
-- Chrome, Incognito, first load of the live URL: no console errors.
-- Application tab: manifest has no errors; service worker registered.
-- Resize to a narrow and a wide window: layout holds, tab bar stays within the content width.
+1. **Data move**: export a backup from the old app, restore it in Obol.
+   Plan items, spending and the pay cycle are all there, and "Safe to spend
+   today" matches the old app on the same day.
+2. **Persistence**: add a spend, close the app fully, reopen. It is there.
+3. **Offline**: airplane mode, reopen. The app and fonts load.
+4. **Light and dark**: switch the system theme. Both look right, including
+   the launch screen; no white flash.
+5. **Large text**: largest system text size. Nothing is cut off; the
+   keypad and Add button are reachable.
+6. **Payday**: on payday, confirm income and start the next cycle; unpaid
+   bills carry over.
+7. **Backup round trip**: export, clear all data, import. Everything
+   returns.
+8. **Back button** (Android): goes back through screens and leaves the app
+   from Home.
 
 ## Release gate
 
-Do not tag a release until: all automated checks pass, items 1 to 5 above pass on the phone, and `docs/TASKS.md` is updated.
+Do not tag a release until the automated checks pass, web checks 1–4 and
+phone checks 1–4 pass, and `docs/TASKS.md` is updated.

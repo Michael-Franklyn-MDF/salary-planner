@@ -1,93 +1,107 @@
-# Copilot instructions for Salary Planner v2
+# Copilot instructions for Obol (v3, Flutter)
 
 ## Project context
 
-Salary Planner is a single-user budgeting PWA for GitHub Pages. v2 is a React + TypeScript rebuild with four tabs (Home, Spend, Calendar, Plan), a mini-player showing "left to spend", and an Apple-style design. There is no backend, no accounts, no analytics. All data stays in the browser.
+Obol is a single-user budgeting app for Android, iOS and the web (GitHub
+Pages). It turns the money until payday into a daily "safe to spend"
+figure after setting bills aside. No backend, no accounts, no analytics:
+all data stays on the device.
 
 Read these before changing anything:
 
-- `docs/PRD.md`: what to build and why
-- `docs/ARCHITECTURE.md`: structure, data model, migration, PWA
-- `docs/UI_UX_SPEC.md`: tokens, components, screens
-- `docs/TASKS.md`: the backlog and the current task
+- `docs/PRD.md`: what Obol does and why
+- `docs/ARCHITECTURE.md`: structure, data, storage, web/offline
+- `docs/TESTING.md`: checks
+- `docs/TASKS.md`: backlog
 
-v1 (vanilla JS) is archived at tag `v1.0` and in `docs/v1/`. Do not edit it.
+The React versions (v1, v2) are at tags `v1.0` and `v2.0`; v2.1 documents
+are in `docs/archive/`. Do not edit those.
 
 ## How to work
 
-- Work on one task from `docs/TASKS.md` at a time. State the task before starting.
-- Write tests first for anything in `src/domain` and `src/storage`.
-- If a task has an open design or product choice, stop and ask the owner. Offer 2 or 3 concrete options.
-- After each task, summarize: what changed, which files, how to test it, what is next. Keep it short.
-- Update `docs/TASKS.md` when a task is done, and update the other docs if behaviour or structure changed.
+- One task from `docs/TASKS.md` at a time. State it before starting.
+- Write tests first for anything in `lib/domain` and `lib/data`.
+- If a task has an open design or product choice, stop and ask the owner,
+  with 2 or 3 concrete options.
+- After each task, summarize briefly: what changed, which files, how to test
+  it, what is next. Update `docs/TASKS.md` and any doc whose subject changed.
 - Preserve unrelated work already in the working tree.
 
 ## Commands
 
-Run from the repository root:
-
 ```
-Install:    npm install
-Dev:        npm run dev
-Build:      npm run build
-Preview:    npm run preview     (use this to test the service worker)
-Lint:       npm run lint
-Typecheck:  npm run typecheck
-Test:       npm test
+Install:   flutter pub get
+Run:       flutter run -d chrome   (or a device / simulator)
+Format:    dart format lib test tool
+Analyze:   flutter analyze
+Test:      flutter test            (one file: flutter test test/path_test.dart;
+                                    one test: flutter test --plain-name "name")
+Web build: flutter build web --release --base-href /salary-planner/ --no-web-resources-cdn --web-content-hash
 ```
-
-There is no single-test script. Run one Vitest file with `npx vitest run path/to/file.test.ts` or filter a test name with `npx vitest run -t "test name"`.
 
 ## Code rules
 
-- TypeScript strict. No `any`. No non-null assertions without a comment explaining why.
-- `src/domain` is pure: no React, no DOM, no `Date.now()` hidden inside (pass "today" in).
-- Do not add dependencies without asking. Allowed: React, Tailwind, shadcn/ui and its Radix/vaul parts, lucide-react, vite-plugin-pwa, Vitest, React Testing Library, Sonner.
-- No router library, no state library, no date library.
-- No backend, no network calls, no analytics.
-- Match the existing style. Do not reformat unrelated code.
+- Flutter 3.50: import Material from `package:material_ui/material_ui.dart`,
+  not `package:flutter/material.dart`.
+- `analysis_options.yaml` is strict (casts, inference, raw types). Keep
+  `flutter analyze` clean; no `dynamic` calls.
+- `lib/domain` is pure Dart: no Flutter imports, no `DateTime.now()` inside
+  (pass "today" in as `YYYY-MM-DD`).
+- State goes through `AppStore` (`lib/data/app_store.dart`). Screens read it
+  with `context.store` and never write storage directly.
+- Do not add packages without asking. Current set: `go_router`,
+  `shared_preferences`, `file_selector`, `share_plus`, `material_ui`.
+- Colours, spacing, radii and text styles come from `lib/ui/theme/tokens.dart`.
+  No hard-coded colours in widgets.
 - Plain, readable code. Comment the why, not the what.
-- Never render user text as HTML. React escapes by default; do not use `dangerouslySetInnerHTML`.
 
 ## Data safety (most important)
 
-- Never delete or reset user data except through the explicit "Clear all data" flow with confirmation.
-- Never overwrite stored data if loading or migration fails. Show the error screen instead.
-- Keep the storage key `salary-planner-v1`. Do not rename it.
-- Any change to the data shape needs a new `schemaVersion`, a migration, and fixture tests.
-- Keep v1 calculation results identical (see `docs/PRD.md` section 4).
-- Never commit real financial figures, backups, or secrets. Use dummy data in tests and fixtures.
+- Never delete or reset user data except through "Clear all data", which
+  asks first and offers Undo.
+- Never write storage if loading or migration fails. Show the recovery
+  screen instead.
+- Keep the storage key `salary-planner-v1` and the JSON format compatible
+  with the old app, so backups move both ways.
+- Any change to the data shape needs a new `schemaVersion`, a migration in
+  `lib/domain/migrate.dart` and fixture tests.
+- Calculation results must stay identical to the parity fixtures in
+  `test/fixtures/parity/`. Changing a result needs the owner's approval and
+  new fixtures.
+- Never commit real figures, backups, keystores or `key.properties`.
 
 ## Dates and money
 
-- Amounts are numbers in KES. Round to 2 decimals after summing.
-- Dates are `YYYY-MM-DD` in local time. Never use `toISOString()` to get today's date.
-- Week starts on Monday.
+- Amounts are KES numbers. Round with `roundMoney` after summing; format
+  with `formatMoney`.
+- Dates are `YYYY-MM-DD` local dates (`lib/domain/dates.dart`). Weeks start
+  on Monday.
 
 ## Design rules
 
-- Use design tokens only. No hardcoded colours, sizes, or radii in components.
-- Tap targets at least 44px. Contrast WCAG AA in both light and dark.
-- Mobile-first. Content is centred with a max width on desktop.
-- Respect safe-area insets and `prefers-reduced-motion`.
-- Follow `docs/UI_UX_SPEC.md`. If the spec does not cover something, ask.
+- Tap targets at least 48 dp. WCAG AA contrast in light and dark (the
+  contrast test enforces the token pairs).
+- Follow the system text size and reduced motion. New screens must pass
+  the 200%-text overflow test on a 360×640 phone.
+- Phone layout first; content max width 560, two columns from 840.
 
-## PWA rules
+## Web rules
 
-- Keep `sw.js`, `manifest.json`, `scope: './'`, and `start_url: './index.html'` unchanged so the installed phone app updates in place.
-- Test the service worker with `npm run preview`, not `npm run dev`.
-- After PWA changes, verify: installs, loads offline, update prompt appears after a new build, old data still shows.
+- Keep `web/sw.js`, `manifest.json`, `scope: './'` and
+  `start_url: './index.html'`, so installed copies update in place.
+- Build with `--web-content-hash`: `sw.js` relies on hashed file names.
+- After web changes, check: loads offline after one visit, an older install
+  updates without a blank screen, no console errors.
 
 ## Git
 
-- Work on the `v2` branch. One focused commit per task or sub-step.
-- Prefixes: `feat:`, `fix:`, `style:`, `test:`, `refactor:`, `docs:`, `chore:`.
+- One focused commit per task. Prefixes: `feat:`, `fix:`, `style:`, `test:`,
+  `refactor:`, `docs:`, `chore:`.
 
 ## Definition of done
 
-- Tests pass, `npm run lint` and `npm run typecheck` are clean, `npm run build` succeeds.
-- Works on a mobile viewport and a desktop browser, in light and dark.
-- Works offline.
-- Existing data still loads.
-- No console errors.
+- Format, analyze and tests pass; the web build succeeds.
+- Works on a phone-sized and a desktop window, light and dark, at large
+  text.
+- Existing data still loads; works offline.
 - `docs/TASKS.md` updated.
