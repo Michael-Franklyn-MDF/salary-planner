@@ -1,0 +1,519 @@
+{
+  "state": {
+    "schemaVersion": 4,
+    "income": 120000.5,
+    "recurring": [
+      {
+        "id": "rent",
+        "name": "Rent",
+        "amount": 45000,
+        "dayOfMonth": 1,
+        "note": ""
+      },
+      {
+        "id": "gym",
+        "name": "Gym",
+        "amount": 3500.25,
+        "dayOfMonth": 31,
+        "note": ""
+      },
+      {
+        "id": "water",
+        "name": "Water",
+        "amount": 800.1,
+        "dayOfMonth": "last",
+        "note": ""
+      },
+      {
+        "id": "nodate",
+        "name": "Someday",
+        "amount": 999,
+        "dayOfMonth": null,
+        "note": "whenever"
+      },
+      {
+        "id": "leap",
+        "name": "Leap",
+        "amount": 290,
+        "dayOfMonth": 29,
+        "note": ""
+      }
+    ],
+    "oneOffs": [
+      {
+        "id": "school",
+        "name": "School fees",
+        "amount": 15000,
+        "date": "2026-02-14",
+        "note": ""
+      },
+      {
+        "id": "undated",
+        "name": "Undated",
+        "amount": 100,
+        "date": null,
+        "note": "soon"
+      }
+    ],
+    "debts": [
+      {
+        "id": "loan",
+        "name": "Loan",
+        "amount": 5000,
+        "dayOfMonth": 15,
+        "endDate": "2026-04-15",
+        "note": ""
+      },
+      {
+        "id": "card",
+        "name": "Card",
+        "amount": 2000.33,
+        "dayOfMonth": 30,
+        "endDate": null,
+        "note": ""
+      }
+    ],
+    "dailySpend": [
+      {
+        "id": "s1",
+        "amount": 250.1,
+        "category": "cat-food",
+        "date": "2026-02-01",
+        "note": "Lunch"
+      },
+      {
+        "id": "s2",
+        "amount": 0.2,
+        "category": "cat-transport",
+        "date": "2026-02-28",
+        "note": ""
+      },
+      {
+        "id": "s3",
+        "amount": 1200,
+        "category": "cat-food",
+        "date": "2026-03-01",
+        "note": ""
+      },
+      {
+        "id": "s4",
+        "amount": 99.99,
+        "category": "missing",
+        "date": "2025-12-31",
+        "note": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": "cat-food",
+        "name": "Food & Groceries"
+      },
+      {
+        "id": "cat-transport",
+        "name": "Transport"
+      },
+      {
+        "id": "cat-bills",
+        "name": "Bills & Utilities"
+      },
+      {
+        "id": "cat-shopping",
+        "name": "Shopping"
+      },
+      {
+        "id": "cat-entertainment",
+        "name": "Entertainment"
+      },
+      {
+        "id": "cat-other",
+        "name": "Other"
+      }
+    ],
+    "paidOccurrences": [
+      {
+        "kind": "recurring",
+        "itemId": "rent",
+        "date": "2026-03-01"
+      }
+    ]
+  },
+  "ranges": [
+    {
+      "from": "2026-01-01",
+      "to": "2026-12-31",
+      "due": [
+        {
+          "kind": "recurring",
+          "id": "rent",
+          "date": "2026-01-01"
+        },
+        {
+          "kind": "debt",
+          "id": "loan",
+          "date": "2026-01-15"
+        },
+        {
+          "kind": "recurring",
+          "id": "leap",
+          "date": "2026-01-29"
+        },
+        {
+          "kind": "debt",
+          "id": "card",
+          "date": "2026-01-30"
+        },
+        {
+          "kind": "recurring",
+          "id": "gym",
+          "date": "2026-01-31"
+        },
+        {
+          "kind": "recurring",
+          "id": "water",
+          "date": "2026-01-31"
+        },
+        {
+          "kind": "recurring",
+          "id": "rent",
+          "date": "2026-02-01"
+        },
+        {
+          "kind": "oneOff",
+          "id": "school",
+          "date": "2026-02-14"
+        },
+        {
+          "kind": "debt",
+          "id": "loan",
+          "date": "2026-02-15"
+        },
+        {
+          "kind": "recurring",
+          "id": "gym",
+          "date": "2026-02-28"
+        },
+        {
+          "kind": "recurring",
+          "id": "water",
+          "date": "2026-02-28"
+        },
+        {
+          "kind": "recurring",
+          "id": "leap",
+          "date": "2026-02-28"
+        },
+        {
+          "kind": "debt",
+          "id": "card",
+          "date": "2026-02-28"
+        },
+        {
+          "kind": "recurring",
+          "id": "rent",
+          "date": "2026-03-01"
+        },
+        {
+          "kind": "debt",
+          "id": "loan",
+          "date": "2026-03-15"
+        },
+        {
+          "kind": "recurring",
+          "id": "leap",
+          "date": "2026-03-29"
+        },
+        {
+          "kind": "debt",
+          "id": "card",
+          "date": "2026-03-30"
+        },
+        {
+          "kind": "recurring",
+          "id": "gym",
+          "date": "2026-03-31"
+        },
+        {
+          "kind": "recurring",
+          "id": "water",
+          "date": "2026-03-31"
+        },
+        {
+          "kind": "recurring",
+          "id": "rent",
+          "date": "2026-04-01"
+        },
+        {
+          "kind": "debt",
+          "id": "loan",
+          "date": "2026-04-15"
+        },
+        {
+          "kind": "recurring",
+          "id": "leap",
+          "date": "2026-04-29"
+        },
+        {
+          "kind": "recurring",
+          "id": "gym",
+          "date": "2026-04-30"
+        },
+        {
+          "kind": "recurring",
+          "id": "water",
+          "date": "2026-04-30"
+        },
+        {
+          "kind": "debt",
+          "id": "card",
+          "date": "2026-04-30"
+        },
+        {
+          "kind": "recurring",
+          "id": "rent",
+          "date": "2026-05-01"
+        },
+        {
+          "kind": "recurring",
+          "id": "leap",
+          "date": "2026-05-29"
+        },
+        {
+          "kind": "debt",
+          "id": "card",
+          "date": "2026-05-30"
+        },
+        {
+          "kind": "recurring",
+          "id": "gym",
+          "date": "2026-05-31"
+        },
+        {
+          "kind": "recurring",
+          "id": "water",
+          "date": "2026-05-31"
+        },
+        {
+          "kind": "recurring",
+          "id": "rent",
+          "date": "2026-06-01"
+        },
+        {
+          "kind": "recurring",
+          "id": "leap",
+          "date": "2026-06-29"
+        },
+        {
+          "kind": "recurring",
+          "id": "gym",
+          "date": "2026-06-30"
+        },
+        {
+          "kind": "recurring",
+          "id": "water",
+          "date": "2026-06-30"
+        },
+        {
+          "kind": "debt",
+          "id": "card",
+          "date": "2026-06-30"
+        },
+        {
+          "kind": "recurring",
+          "id": "rent",
+          "date": "2026-07-01"
+        },
+        {
+          "kind": "recurring",
+          "id": "leap",
+          "date": "2026-07-29"
+        },
+        {
+          "kind": "debt",
+          "id": "card",
+          "date": "2026-07-30"
+        },
+        {
+          "kind": "recurring",
+          "id": "gym",
+          "date": "2026-07-31"
+        },
+        {
+          "kind": "recurring",
+          "id": "water",
+          "date": "2026-07-31"
+        },
+        {
+          "kind": "recurring",
+          "id": "rent",
+          "date": "2026-08-01"
+        },
+        {
+          "kind": "recurring",
+          "id": "leap",
+          "date": "2026-08-29"
+        },
+        {
+          "kind": "debt",
+          "id": "card",
+          "date": "2026-08-30"
+        },
+        {
+          "kind": "recurring",
+          "id": "gym",
+          "date": "2026-08-31"
+        },
+        {
+          "kind": "recurring",
+          "id": "water",
+          "date": "2026-08-31"
+        },
+        {
+          "kind": "recurring",
+          "id": "rent",
+          "date": "2026-09-01"
+        },
+        {
+          "kind": "recurring",
+          "id": "leap",
+          "date": "2026-09-29"
+        },
+        {
+          "kind": "recurring",
+          "id": "gym",
+          "date": "2026-09-30"
+        },
+        {
+          "kind": "recurring",
+          "id": "water",
+          "date": "2026-09-30"
+        },
+        {
+          "kind": "debt",
+          "id": "card",
+          "date": "2026-09-30"
+        },
+        {
+          "kind": "recurring",
+          "id": "rent",
+          "date": "2026-10-01"
+        },
+        {
+          "kind": "recurring",
+          "id": "leap",
+          "date": "2026-10-29"
+        },
+        {
+          "kind": "debt",
+          "id": "card",
+          "date": "2026-10-30"
+        },
+        {
+          "kind": "recurring",
+          "id": "gym",
+          "date": "2026-10-31"
+        },
+        {
+          "kind": "recurring",
+          "id": "water",
+          "date": "2026-10-31"
+        },
+        {
+          "kind": "recurring",
+          "id": "rent",
+          "date": "2026-11-01"
+        },
+        {
+          "kind": "recurring",
+          "id": "leap",
+          "date": "2026-11-29"
+        },
+        {
+          "kind": "recurring",
+          "id": "gym",
+          "date": "2026-11-30"
+        },
+        {
+          "kind": "recurring",
+          "id": "water",
+          "date": "2026-11-30"
+        },
+        {
+          "kind": "debt",
+          "id": "card",
+          "date": "2026-11-30"
+        },
+        {
+          "kind": "recurring",
+          "id": "rent",
+          "date": "2026-12-01"
+        },
+        {
+          "kind": "recurring",
+          "id": "leap",
+          "date": "2026-12-29"
+        },
+        {
+          "kind": "debt",
+          "id": "card",
+          "date": "2026-12-30"
+        },
+        {
+          "kind": "recurring",
+          "id": "gym",
+          "date": "2026-12-31"
+        },
+        {
+          "kind": "recurring",
+          "id": "water",
+          "date": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "from": "2028-02-01",
+      "to": "2028-03-01",
+      "due": [
+        {
+          "kind": "recurring",
+          "id": "rent",
+          "date": "2028-02-01"
+        },
+        {
+          "kind": "recurring",
+          "id": "gym",
+          "date": "2028-02-29"
+        },
+        {
+          "kind": "recurring",
+          "id": "water",
+          "date": "2028-02-29"
+        },
+        {
+          "kind": "recurring",
+          "id": "leap",
+          "date": "2028-02-29"
+        },
+        {
+          "kind": "debt",
+          "id": "card",
+          "date": "2028-02-29"
+        },
+        {
+          "kind": "recurring",
+          "id": "rent",
+          "date": "2028-03-01"
+        }
+      ]
+    },
+    {
+      "from": "2026-03-10",
+      "to": "2026-03-01",
+      "due": []
+    },
+    {
+      "from": "2026-02-30",
+      "to": "2026-03-05",
+      "due": []
+    }
+  ]
+}

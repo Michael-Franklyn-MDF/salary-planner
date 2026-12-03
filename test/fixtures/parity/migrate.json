@@ -1,0 +1,643 @@
+{
+  "cases": [
+    {
+      "input": null,
+      "result": {
+        "ok": {
+          "schemaVersion": 4,
+          "income": 0,
+          "recurring": [],
+          "oneOffs": [],
+          "debts": [],
+          "dailySpend": [],
+          "categories": [
+            {
+              "id": "cat-food",
+              "name": "Food & Groceries"
+            },
+            {
+              "id": "cat-transport",
+              "name": "Transport"
+            },
+            {
+              "id": "cat-bills",
+              "name": "Bills & Utilities"
+            },
+            {
+              "id": "cat-shopping",
+              "name": "Shopping"
+            },
+            {
+              "id": "cat-entertainment",
+              "name": "Entertainment"
+            },
+            {
+              "id": "cat-other",
+              "name": "Other"
+            }
+          ],
+          "paidOccurrences": []
+        }
+      }
+    },
+    {
+      "input": [],
+      "result": {
+        "ok": {
+          "schemaVersion": 4,
+          "income": 0,
+          "recurring": [],
+          "oneOffs": [],
+          "debts": [],
+          "dailySpend": [],
+          "categories": [
+            {
+              "id": "cat-food",
+              "name": "Food & Groceries"
+            },
+            {
+              "id": "cat-transport",
+              "name": "Transport"
+            },
+            {
+              "id": "cat-bills",
+              "name": "Bills & Utilities"
+            },
+            {
+              "id": "cat-shopping",
+              "name": "Shopping"
+            },
+            {
+              "id": "cat-entertainment",
+              "name": "Entertainment"
+            },
+            {
+              "id": "cat-other",
+              "name": "Other"
+            }
+          ],
+          "paidOccurrences": []
+        }
+      }
+    },
+    {
+      "input": "text",
+      "result": {
+        "ok": {
+          "schemaVersion": 4,
+          "income": 0,
+          "recurring": [],
+          "oneOffs": [],
+          "debts": [],
+          "dailySpend": [],
+          "categories": [
+            {
+              "id": "cat-food",
+              "name": "Food & Groceries"
+            },
+            {
+              "id": "cat-transport",
+              "name": "Transport"
+            },
+            {
+              "id": "cat-bills",
+              "name": "Bills & Utilities"
+            },
+            {
+              "id": "cat-shopping",
+              "name": "Shopping"
+            },
+            {
+              "id": "cat-entertainment",
+              "name": "Entertainment"
+            },
+            {
+              "id": "cat-other",
+              "name": "Other"
+            }
+          ],
+          "paidOccurrences": []
+        }
+      }
+    },
+    {
+      "input": {},
+      "result": {
+        "ok": {
+          "schemaVersion": 4,
+          "income": 0,
+          "recurring": [],
+          "oneOffs": [],
+          "debts": [],
+          "dailySpend": [],
+          "categories": [
+            {
+              "id": "cat-food",
+              "name": "Food & Groceries"
+            },
+            {
+              "id": "cat-transport",
+              "name": "Transport"
+            },
+            {
+              "id": "cat-bills",
+              "name": "Bills & Utilities"
+            },
+            {
+              "id": "cat-shopping",
+              "name": "Shopping"
+            },
+            {
+              "id": "cat-entertainment",
+              "name": "Entertainment"
+            },
+            {
+              "id": "cat-other",
+              "name": "Other"
+            }
+          ],
+          "paidOccurrences": []
+        }
+      }
+    },
+    {
+      "input": {
+        "income": 100000,
+        "exp": [
+          {
+            "name": "Rent",
+            "amount": 30000,
+            "due": "5th"
+          },
+          {
+            "name": "Last",
+            "amount": 1,
+            "due": "end of month"
+          },
+          {
+            "name": "Bad",
+            "amount": "x",
+            "due": "when I can"
+          },
+          {
+            "amount": null,
+            "due": "32"
+          }
+        ],
+        "oneoff": [
+          {
+            "name": "School",
+            "amount": 10000,
+            "due": "2026-11-03"
+          },
+          {
+            "name": "Unclear",
+            "amount": 1,
+            "due": "soon"
+          },
+          {
+            "name": "Bad date",
+            "amount": 1,
+            "due": "2026-02-30"
+          }
+        ],
+        "debt": [
+          {
+            "name": "Loan",
+            "amount": 20000,
+            "due": "when Dad pays"
+          },
+          {
+            "name": "Last",
+            "amount": 5,
+            "due": "Last day"
+          }
+        ]
+      },
+      "result": {
+        "ok": {
+          "schemaVersion": 4,
+          "income": 100000,
+          "recurring": [
+            {
+              "id": "recurring-1",
+              "name": "Rent",
+              "amount": 30000,
+              "dayOfMonth": 5,
+              "note": ""
+            },
+            {
+              "id": "recurring-2",
+              "name": "Last",
+              "amount": 1,
+              "dayOfMonth": "last",
+              "note": ""
+            },
+            {
+              "id": "recurring-3",
+              "name": "Bad",
+              "amount": 0,
+              "dayOfMonth": null,
+              "note": "when I can"
+            },
+            {
+              "id": "recurring-4",
+              "name": "",
+              "amount": 0,
+              "dayOfMonth": null,
+              "note": "32"
+            }
+          ],
+          "oneOffs": [
+            {
+              "id": "one-off-1",
+              "name": "School",
+              "amount": 10000,
+              "date": "2026-11-03",
+              "note": ""
+            },
+            {
+              "id": "one-off-2",
+              "name": "Unclear",
+              "amount": 1,
+              "date": null,
+              "note": "soon"
+            },
+            {
+              "id": "one-off-3",
+              "name": "Bad date",
+              "amount": 1,
+              "date": null,
+              "note": "2026-02-30"
+            }
+          ],
+          "debts": [
+            {
+              "id": "debt-1",
+              "name": "Loan",
+              "amount": 20000,
+              "dayOfMonth": null,
+              "endDate": null,
+              "note": "when Dad pays"
+            },
+            {
+              "id": "debt-2",
+              "name": "Last",
+              "amount": 5,
+              "dayOfMonth": "last",
+              "endDate": null,
+              "note": ""
+            }
+          ],
+          "dailySpend": [],
+          "categories": [
+            {
+              "id": "cat-food",
+              "name": "Food & Groceries"
+            },
+            {
+              "id": "cat-transport",
+              "name": "Transport"
+            },
+            {
+              "id": "cat-bills",
+              "name": "Bills & Utilities"
+            },
+            {
+              "id": "cat-shopping",
+              "name": "Shopping"
+            },
+            {
+              "id": "cat-entertainment",
+              "name": "Entertainment"
+            },
+            {
+              "id": "cat-other",
+              "name": "Other"
+            }
+          ],
+          "paidOccurrences": []
+        }
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": 2,
+        "income": "bad",
+        "dailySpend": [
+          {
+            "id": "spend-1",
+            "amount": 250,
+            "category": "cat-food",
+            "date": "2026-10-08",
+            "note": "Lunch"
+          },
+          {
+            "amount": 3,
+            "date": "nope"
+          },
+          null
+        ],
+        "categories": [
+          {
+            "id": "cat-food",
+            "name": "Food"
+          },
+          {
+            "name": "  "
+          }
+        ]
+      },
+      "result": {
+        "ok": {
+          "schemaVersion": 4,
+          "income": 0,
+          "recurring": [],
+          "oneOffs": [],
+          "debts": [],
+          "dailySpend": [
+            {
+              "id": "spend-1",
+              "amount": 250,
+              "category": "cat-food",
+              "date": "2026-10-08",
+              "note": "Lunch"
+            },
+            {
+              "id": "spend-2",
+              "amount": 3,
+              "category": "cat-other",
+              "date": "1970-01-01",
+              "note": ""
+            },
+            {
+              "id": "spend-3",
+              "amount": 0,
+              "category": "cat-other",
+              "date": "1970-01-01",
+              "note": ""
+            }
+          ],
+          "categories": [
+            {
+              "id": "cat-food",
+              "name": "Food"
+            },
+            {
+              "id": "category-2",
+              "name": "Unnamed"
+            },
+            {
+              "id": "cat-other",
+              "name": "Other"
+            }
+          ],
+          "paidOccurrences": []
+        }
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": 3,
+        "income": 50000,
+        "recurring": [
+          {
+            "id": "r",
+            "name": "Rent",
+            "amount": 1,
+            "dayOfMonth": "last",
+            "note": "n"
+          },
+          {
+            "id": "r2",
+            "name": "X",
+            "amount": 2,
+            "dayOfMonth": 0,
+            "note": ""
+          }
+        ],
+        "oneOffs": [
+          {
+            "id": "o",
+            "name": "O",
+            "amount": 3,
+            "date": "2026-01-01",
+            "note": ""
+          }
+        ],
+        "debts": [
+          {
+            "id": "d",
+            "name": "D",
+            "amount": 4,
+            "dayOfMonth": 12,
+            "endDate": "2026-13-01",
+            "note": ""
+          }
+        ],
+        "dailySpend": [],
+        "categories": [],
+        "paidOccurrences": [
+          {
+            "kind": "debt",
+            "itemId": "d",
+            "date": "2026-01-12"
+          },
+          {
+            "kind": "bogus",
+            "itemId": "d",
+            "date": "2026-01-12"
+          },
+          {
+            "kind": "debt",
+            "itemId": 5,
+            "date": "2026-01-12"
+          }
+        ]
+      },
+      "result": {
+        "ok": {
+          "schemaVersion": 4,
+          "income": 50000,
+          "recurring": [
+            {
+              "id": "r",
+              "name": "Rent",
+              "amount": 1,
+              "dayOfMonth": "last",
+              "note": "n"
+            },
+            {
+              "id": "r2",
+              "name": "X",
+              "amount": 2,
+              "dayOfMonth": null,
+              "note": ""
+            }
+          ],
+          "oneOffs": [
+            {
+              "id": "o",
+              "name": "O",
+              "amount": 3,
+              "date": "2026-01-01",
+              "note": ""
+            }
+          ],
+          "debts": [
+            {
+              "id": "d",
+              "name": "D",
+              "amount": 4,
+              "dayOfMonth": 12,
+              "endDate": null,
+              "note": ""
+            }
+          ],
+          "dailySpend": [],
+          "categories": [
+            {
+              "id": "cat-food",
+              "name": "Food & Groceries"
+            },
+            {
+              "id": "cat-transport",
+              "name": "Transport"
+            },
+            {
+              "id": "cat-bills",
+              "name": "Bills & Utilities"
+            },
+            {
+              "id": "cat-shopping",
+              "name": "Shopping"
+            },
+            {
+              "id": "cat-entertainment",
+              "name": "Entertainment"
+            },
+            {
+              "id": "cat-other",
+              "name": "Other"
+            }
+          ],
+          "paidOccurrences": [
+            {
+              "kind": "debt",
+              "itemId": "d",
+              "date": "2026-01-12"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": 4,
+        "income": 1,
+        "obol": {
+          "start": "2026-11-10",
+          "nextPayday": "2026-11-28",
+          "frequency": "monthly",
+          "expectedIncome": 60000,
+          "openingBalance": 87300,
+          "reserveBills": true,
+          "capturedSpend": {
+            "a": 5
+          },
+          "received": [
+            {
+              "id": "i",
+              "amount": 10,
+              "date": "2026-11-11",
+              "note": ""
+            }
+          ],
+          "payments": [],
+          "carried": [],
+          "sources": []
+        }
+      },
+      "result": {
+        "ok": {
+          "schemaVersion": 4,
+          "income": 1,
+          "obol": {
+            "start": "2026-11-10",
+            "nextPayday": "2026-11-28",
+            "frequency": "monthly",
+            "expectedIncome": 60000,
+            "openingBalance": 87300,
+            "reserveBills": true,
+            "capturedSpend": {
+              "a": 5
+            },
+            "received": [
+              {
+                "id": "i",
+                "amount": 10,
+                "date": "2026-11-11",
+                "note": ""
+              }
+            ],
+            "payments": [],
+            "carried": [],
+            "sources": [],
+            "name": ""
+          },
+          "recurring": [],
+          "oneOffs": [],
+          "debts": [],
+          "dailySpend": [],
+          "categories": [
+            {
+              "id": "cat-food",
+              "name": "Food & Groceries"
+            },
+            {
+              "id": "cat-transport",
+              "name": "Transport"
+            },
+            {
+              "id": "cat-bills",
+              "name": "Bills & Utilities"
+            },
+            {
+              "id": "cat-shopping",
+              "name": "Shopping"
+            },
+            {
+              "id": "cat-entertainment",
+              "name": "Entertainment"
+            },
+            {
+              "id": "cat-other",
+              "name": "Other"
+            }
+          ],
+          "paidOccurrences": []
+        }
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": 5
+      },
+      "result": {
+        "error": "Unsupported schema version: 5"
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": 4,
+        "obol": {
+          "start": "2026-11-10",
+          "nextPayday": "2026-11-01"
+        }
+      },
+      "result": {
+        "error": "Obol pay-cycle data is invalid. Original data has been preserved."
+      }
+    }
+  ]
+}
