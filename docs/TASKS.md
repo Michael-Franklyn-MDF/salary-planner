@@ -36,11 +36,13 @@ v2/v2.1 history is in `docs/archive/` and git.
 ## Next
 
 - [ ] ⚑ Approve final privacy policy and terms (currently marked DRAFT).
-- [ ] ⚑ Android release keystore and `android/key.properties`; Play Console
-  listing if wanted.
+- [x] ⚑ Android release keystore (kept outside the repo) and
+  `android/key.properties`. Release-signed APK installed on the owner's phone.
+- [ ] Sign CI's APKs with the release key (repository secrets) if they
+  should install over the phone's copy; today CI's are debug-signed.
+- [ ] ⚑ Play Console listing, if wanted.
 - [ ] ⚑ iOS: set the Apple developer team, run on a device, TestFlight.
-- [ ] Run the Android build on a device or emulator (built, not yet run;
-  there is no emulator on the dev machine).
+- [x] Run the Android build on a device (Galaxy S20+, Android 13).
 - [ ] Decide whether the web app should read the old app's data directly
   (see PRD §8.3).
 - [ ] ⚑ Decide whether `.agents/` and `skills-lock.json` stay in the repo.
