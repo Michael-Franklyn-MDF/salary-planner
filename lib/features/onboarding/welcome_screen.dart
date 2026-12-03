@@ -42,7 +42,7 @@ class WelcomeScreen extends StatelessWidget {
             'Rent, loans and other bills due before payday are set aside.',
           ),
           (
-            Icons.today_rounded,
+            Icons.looks_one_rounded,
             'One number a day',
             'What’s left is spread over the days until you’re paid again.',
           ),

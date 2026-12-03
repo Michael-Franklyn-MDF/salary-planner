@@ -258,14 +258,16 @@ class _EntryScreenState extends State<EntryScreen> {
                                 ],
                               ),
                             ),
-                            const SizedBox(height: Space.s),
-                            _AmountDisplay(
-                              value: value,
-                              expression: _hasOperator ? _expression : null,
-                              error: _error,
-                              color: widget.income ? c.text : null,
+                            Expanded(
+                              child: Center(
+                                child: _AmountDisplay(
+                                  value: value,
+                                  expression: _hasOperator ? _expression : null,
+                                  error: _error,
+                                  color: widget.income ? c.text : null,
+                                ),
+                              ),
                             ),
-                            const SizedBox(height: Space.s),
                             if (!widget.income) ...[
                               _CategoryChips(
                                 categories: store.state.categories,
@@ -312,14 +314,9 @@ class _EntryScreenState extends State<EntryScreen> {
                               ],
                             ),
                             const SizedBox(height: Space.m),
-                            Expanded(
-                              child: Align(
-                                alignment: Alignment.bottomCenter,
-                                child: ConstrainedBox(
-                                  constraints: const BoxConstraints(minHeight: 236, maxHeight: 352),
-                                  child: AmountKeypad(onKey: _onKey),
-                                ),
-                              ),
+                            SizedBox(
+                              height: (MediaQuery.sizeOf(context).height * 0.42).clamp(236.0, 352.0),
+                              child: AmountKeypad(onKey: _onKey),
                             ),
                             const SizedBox(height: Space.m),
                             FilledButton(

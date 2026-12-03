@@ -51,16 +51,20 @@ class SectionHeader extends StatelessWidget {
       textBaseline: TextBaseline.alphabetic,
       children: [
         Expanded(
+          flex: 3,
           child: Semantics(header: true, child: Text(title, style: Styles.headline)),
         ),
-        if (trailing != null)
-          Flexible(
+        if (trailing != null) ...[
+          const SizedBox(width: Space.m),
+          Expanded(
+            flex: 2,
             child: Text(
               trailing!,
               textAlign: TextAlign.end,
               style: Styles.small.copyWith(color: context.colors.muted),
             ),
           ),
+        ],
       ],
     ),
   );
@@ -272,6 +276,7 @@ class ProgressBar extends StatelessWidget {
                 curve: const Cubic(0.2, 0.7, 0.2, 1),
                 builder: (context, w, _) => FractionallySizedBox(
                   widthFactor: w,
+                  heightFactor: 1,
                   child: DecoratedBox(
                     decoration: BoxDecoration(color: c.accent, borderRadius: BorderRadius.circular(5)),
                   ),

@@ -36,12 +36,9 @@ class HomeScreen extends StatelessWidget {
 
     final summary = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (a.expired) ...[const _PaydayCard(), const SizedBox(height: Space.l)],
-        _AllowanceCard(a: a),
-        const SizedBox(height: Space.l),
-        _FreeLine(a: a),
-      ],
+      children: a.expired
+          ? [const _PaydayCard(), const SizedBox(height: Space.l), _LeftoverCard(a: a)]
+          : [_AllowanceCard(a: a), const SizedBox(height: Space.l), _FreeLine(a: a)],
     );
     final upcoming = _ComingUp(a: a, today: store.today);
     final todayList = _Today(state: store.state, today: store.today, spent: a.spentToday);
@@ -120,6 +117,34 @@ class _PaydayCard extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// On payday, before the next cycle starts: what is left, without a daily
+/// figure (it would be the whole balance as one day's allowance).
+class _LeftoverCard extends StatelessWidget {
+  const _LeftoverCard({required this.a});
+  final Allowance a;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return ObolCard(
+      soft: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text('Left from this cycle', style: Styles.label),
+          const SizedBox(height: Space.s),
+          MoneyText(a.balance, style: Styles.displaySmall, color: a.balance < 0 ? c.danger : c.text),
+          if (a.bills.isNotEmpty)
+            Text(
+              '${plural(a.bills.length, 'unpaid bill')} (${formatMoney(a.reserved)}) will carry over.',
+              style: Styles.small.copyWith(color: c.muted),
+            ),
+        ],
+      ),
+    );
+  }
 }
 
 class _AllowanceCard extends StatelessWidget {

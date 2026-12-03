@@ -22,8 +22,8 @@ String labelForKind(DueKind kind) => switch (kind) {
 IconData _match(String text) {
   final t = text.toLowerCase();
   bool has(String pattern) => RegExp(pattern).hasMatch(t);
-  if (has('rent|house|home|landlord')) return Icons.home_rounded;
   if (has('internet|wifi|wi-fi|fibre|fiber')) return Icons.wifi_rounded;
+  if (has('rent|house|home|landlord')) return Icons.home_rounded;
   if (has('food|lunch|grocer|dinner|breakfast|restaurant|cafe')) return Icons.restaurant_rounded;
   if (has('transport|fare|matatu|uber|bolt|fuel|petrol|bus|taxi')) return Icons.directions_bus_rounded;
   if (has('airtime|phone|mobile|data bundle')) return Icons.smartphone_rounded;

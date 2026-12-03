@@ -69,7 +69,15 @@ class MoneyField extends StatelessWidget {
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
       inputFormatters: [_moneyInput],
       style: Styles.body.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
-      decoration: InputDecoration(prefixText: 'KSh  ', errorText: errorText, hintText: '0'),
+      decoration: InputDecoration(
+        prefixIcon: Padding(
+          padding: const EdgeInsets.only(left: Space.l, right: Space.s),
+          child: Text('KSh', style: Styles.body.copyWith(color: context.colors.muted)),
+        ),
+        prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
+        errorText: errorText,
+        hintText: '0',
+      ),
     ),
   );
 }

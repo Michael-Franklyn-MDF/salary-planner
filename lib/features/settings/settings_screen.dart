@@ -122,7 +122,7 @@ class _ThemePicker extends StatelessWidget {
     value: value,
     onChanged: onChanged,
     options: const [
-      (ThemePreference.system, 'Match device', 'Light by day or dark, as your phone is set'),
+      (ThemePreference.system, 'Match device', 'Follows your phone’s light or dark setting'),
       (ThemePreference.light, 'Light', null),
       (ThemePreference.dark, 'Dark', null),
     ],

@@ -153,6 +153,7 @@ class _Dock extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(Space.xl, Space.m, Space.xl, 0),
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Flexible(
                     child: Semantics(
@@ -166,20 +167,19 @@ class _Dock extends StatelessWidget {
                           borderRadius: BorderRadius.circular(36),
                           boxShadow: shadow,
                         ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            for (final (i, t) in _tabs.indexed)
-                              i == index
-                                  ? Flexible(child: _DockButton(tab: t, selected: true))
-                                  : _DockButton(tab: t, selected: false),
-                          ],
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              for (final (i, t) in _tabs.indexed) _DockButton(tab: t, selected: i == index),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ),
                   const SizedBox(width: Space.m),
-                  const Spacer(),
                   Semantics(
                     button: true,
                     label: 'Add expense',
@@ -245,7 +245,8 @@ class _DockButton extends StatelessWidget {
                     Icon(selected ? tab.selectedIcon : tab.icon, color: fg, size: 22),
                     if (selected) ...[
                       const SizedBox(width: Space.s),
-                      Flexible(
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 92),
                         child: Text(
                           tab.label,
                           maxLines: 1,
