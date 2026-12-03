@@ -38,8 +38,8 @@ v2/v2.1 history is in `docs/archive/` and git.
 - [ ] ⚑ Approve final privacy policy and terms (currently marked DRAFT).
 - [x] ⚑ Android release keystore (kept outside the repo) and
   `android/key.properties`. Release-signed APK installed on the owner's phone.
-- [ ] Sign CI's APKs with the release key (repository secrets) if they
-  should install over the phone's copy; today CI's are debug-signed.
+- [~] Sign CI's APKs with the release key: workflow done; ⚑ add the
+  `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASSWORD` secrets.
 - [ ] ⚑ Play Console listing, if wanted.
 - [ ] ⚑ iOS: set the Apple developer team, run on a device, TestFlight.
 - [x] Run the Android build on a device (Galaxy S20+, Android 13).
