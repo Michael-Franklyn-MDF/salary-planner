@@ -10,5 +10,4 @@ double jsRound(double value) => (value + 0.5).floorToDouble();
 double roundMoney(double value) => jsRound((value + _epsilon) * 100) / 100;
 
 /// A finite number or 0, mirroring `safeAmount` in the TypeScript code.
-double safeAmount(Object? value) =>
-    value is num && value.isFinite ? value.toDouble() : 0;
+double safeAmount(Object? value) => value is num && value.isFinite ? value.toDouble() : 0;

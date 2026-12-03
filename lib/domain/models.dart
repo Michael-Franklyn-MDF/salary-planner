@@ -75,22 +75,37 @@ final class RecurringExpense extends PlanItem {
   @override
   DueKind get kind => DueKind.recurring;
 
-  RecurringExpense copyWith({String? name, double? amount, DayOfMonth? Function()? dayOfMonth, String? note}) =>
-      RecurringExpense(
-        id: id,
-        name: name ?? this.name,
-        amount: amount ?? this.amount,
-        dayOfMonth: dayOfMonth != null ? dayOfMonth() : this.dayOfMonth,
-        note: note ?? this.note,
-      );
+  RecurringExpense copyWith({
+    String? name,
+    double? amount,
+    DayOfMonth? Function()? dayOfMonth,
+    String? note,
+  }) => RecurringExpense(
+    id: id,
+    name: name ?? this.name,
+    amount: amount ?? this.amount,
+    dayOfMonth: dayOfMonth != null ? dayOfMonth() : this.dayOfMonth,
+    note: note ?? this.note,
+  );
 
   @override
-  Map<String, Object?> toJson() =>
-      {'id': id, 'name': name, 'amount': amount, 'dayOfMonth': dayOfMonth?.toJson(), 'note': note};
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'name': name,
+    'amount': amount,
+    'dayOfMonth': dayOfMonth?.toJson(),
+    'note': note,
+  };
 }
 
 final class OneOffCost extends PlanItem {
-  const OneOffCost({required this.id, required this.name, required this.amount, required this.date, this.note = ''});
+  const OneOffCost({
+    required this.id,
+    required this.name,
+    required this.amount,
+    required this.date,
+    this.note = '',
+  });
 
   @override
   final Id id;
@@ -158,7 +173,13 @@ final class Category {
 }
 
 final class DailySpend {
-  const DailySpend({required this.id, required this.amount, required this.category, required this.date, this.note = ''});
+  const DailySpend({
+    required this.id,
+    required this.amount,
+    required this.category,
+    required this.date,
+    this.note = '',
+  });
   final Id id;
   final double amount;
   final Id category;
@@ -173,8 +194,13 @@ final class DailySpend {
     note: note ?? this.note,
   );
 
-  Map<String, Object?> toJson() =>
-      {'id': id, 'amount': amount, 'category': category, 'date': date, 'note': note};
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'amount': amount,
+    'category': category,
+    'date': date,
+    'note': note,
+  };
 
   @override
   bool operator ==(Object other) =>
@@ -241,11 +267,18 @@ final class Bill {
 
   static String keyFor(DueKind kind, Id id, String date) => '${kind.json}:$id:$date';
 
-  Map<String, Object?> toJson() =>
-      {'key': key, 'id': id, 'kind': kind.json, 'name': name, 'amount': amount, 'date': date};
+  Map<String, Object?> toJson() => {
+    'key': key,
+    'id': id,
+    'kind': kind.json,
+    'name': name,
+    'amount': amount,
+    'date': date,
+  };
 
   @override
-  bool operator ==(Object other) => other is Bill && other.key == key && other.amount == amount && other.name == name;
+  bool operator ==(Object other) =>
+      other is Bill && other.key == key && other.amount == amount && other.name == name;
   @override
   int get hashCode => Object.hash(key, amount, name);
 }

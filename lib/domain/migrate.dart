@@ -106,10 +106,14 @@ List<Category> _categories(Object? raw) {
     for (final (index, value) in raw.indexed)
       Category(
         id: _text(_object(value)['id']).isNotEmpty ? _text(_object(value)['id']) : _id('category', index),
-        name: _text(_object(value)['name']).trim().isNotEmpty ? _text(_object(value)['name']).trim() : 'Unnamed',
+        name: _text(_object(value)['name']).trim().isNotEmpty
+            ? _text(_object(value)['name']).trim()
+            : 'Unnamed',
       ),
   ];
-  return categories.any((c) => c.id == otherCategoryId) ? categories : [...categories, defaultCategories.last];
+  return categories.any((c) => c.id == otherCategoryId)
+      ? categories
+      : [...categories, defaultCategories.last];
 }
 
 List<PaidOccurrence> _paid(Object? raw) {

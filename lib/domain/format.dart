@@ -6,8 +6,18 @@ import 'dates.dart';
 const _weekdaysShort = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const _weekdaysLong = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const monthNames = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
 ];
 
 /// `KSh 1,234.5`: thousands separators, up to 2 decimals (half away from zero,
@@ -18,7 +28,9 @@ String formatMoney(double amount, {bool symbol = true}) {
 }
 
 String formatNumber(double amount) {
-  if (amount == 0 || !amount.isFinite) return amount.isNaN ? 'NaN' : (amount.isInfinite ? (amount > 0 ? '∞' : '-∞') : '0');
+  if (amount.isNaN) return 'NaN';
+  if (amount.isInfinite) return amount > 0 ? '∞' : '-∞';
+  if (amount == 0) return '0';
   final negative = amount < 0;
   var digits = amount.abs().toString();
   if (digits.contains('e')) digits = amount.abs().toStringAsFixed(amount.abs() < 1 ? 20 : 2);

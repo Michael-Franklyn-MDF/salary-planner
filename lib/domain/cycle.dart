@@ -32,7 +32,11 @@ String nextPayday(String date, Frequency frequency) {
     case Frequency.monthly:
       final d = parseDateKey(date);
       final target = DateTime.utc(d.year, d.month + 1, 1);
-      return formatDateKey(target.year, target.month, math.min(d.day, daysInMonth(target.year, target.month)));
+      return formatDateKey(
+        target.year,
+        target.month,
+        math.min(d.day, daysInMonth(target.year, target.month)),
+      );
   }
 }
 
@@ -199,7 +203,10 @@ AppState configureCycle(AppState state, CycleSetup setup, String date) {
       capturedSpend: {for (final x in state.dailySpend) x.id: x.amount},
       carried: previous == null
           ? const []
-          : [for (final b in allowance(state, date).bills) if (b.date.compareTo(date) < 0) b],
+          : [
+              for (final b in allowance(state, date).bills)
+                if (b.date.compareTo(date) < 0) b,
+            ],
       sources: previous?.sources ?? const [],
       name: previous?.name ?? '',
     ),
@@ -238,7 +245,12 @@ AppState unpayBill(AppState state, Bill bill) {
     ],
     cycle: cycle == null
         ? null
-        : () => cycle.copyWith(payments: [for (final p in cycle.payments) if (p.key != bill.key) p]),
+        : () => cycle.copyWith(
+            payments: [
+              for (final p in cycle.payments)
+                if (p.key != bill.key) p,
+            ],
+          ),
   );
 }
 

@@ -20,8 +20,7 @@ String formatDateKey(int year, int month, int day) =>
 
 int daysInMonth(int year, int month) => DateTime.utc(year, month + 1, 0).day;
 
-String lastDayOfMonth(int year, int month) =>
-    formatDateKey(year, month, daysInMonth(year, month));
+String lastDayOfMonth(int year, int month) => formatDateKey(year, month, daysInMonth(year, month));
 
 bool isValidDateString(Object? value) {
   if (value is! String) return false;

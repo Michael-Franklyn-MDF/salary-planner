@@ -65,8 +65,11 @@ void main() {
     for (final entry in (fixture('calc')['states']! as List).cast<Map<String, Object?>>()) {
       final state = migrateState(entry['state']);
       for (final r in (entry['results']! as List).cast<Map<String, Object?>>()) {
-        expect(calculateSummary(state, r['today']! as String).toJson(), jsonEquals(r['summary']),
-            reason: '${entry['name']} ${r['today']}');
+        expect(
+          calculateSummary(state, r['today']! as String).toJson(),
+          jsonEquals(r['summary']),
+          reason: '${entry['name']} ${r['today']}',
+        );
       }
     }
   });
@@ -75,9 +78,11 @@ void main() {
     final f = fixture('calendar');
     final state = migrateState(f['state']);
     for (final r in (f['ranges']! as List).cast<Map<String, Object?>>()) {
-      final due = dueItemsForRange(state, r['from']! as String, r['to']! as String)
-          .map((x) => {'kind': x.kind.json, 'id': x.item.id, 'date': x.date})
-          .toList();
+      final due = dueItemsForRange(
+        state,
+        r['from']! as String,
+        r['to']! as String,
+      ).map((x) => {'kind': x.kind.json, 'id': x.item.id, 'date': x.date}).toList();
       expect(due, jsonEquals(r['due']), reason: '${r['from']}..${r['to']}');
     }
   });
@@ -111,14 +116,21 @@ void main() {
 
     test('nextPayday', () {
       for (final r in (f['nextPayday']! as List).cast<Map<String, Object?>>()) {
-        expect(nextPayday(r['date']! as String, Frequency.fromJson(r['frequency'])!), r['next'], reason: '$r');
+        expect(
+          nextPayday(r['date']! as String, Frequency.fromJson(r['frequency'])!),
+          r['next'],
+          reason: '$r',
+        );
       }
     });
 
     test('evaluateAmount', () {
       for (final r in (f['evaluateAmount']! as List).cast<Map<String, Object?>>()) {
-        expect(evaluateAmount(r['expression']! as String), r['value'] == null ? isNull : r['value'],
-            reason: '${r['expression']}');
+        expect(
+          evaluateAmount(r['expression']! as String),
+          r['value'] ?? isNull,
+          reason: '${r['expression']}',
+        );
       }
     });
 
@@ -146,7 +158,11 @@ void main() {
               );
               expect(s.toJson(), jsonEquals(step['state']), reason: reason);
             case 'allowance':
-              expect(allowance(s, step['date']! as String).toJson(), jsonEquals(step['result']), reason: reason);
+              expect(
+                allowance(s, step['date']! as String).toJson(),
+                jsonEquals(step['result']),
+                reason: reason,
+              );
             case 'edit-spend':
               s = s.copyWith(
                 dailySpend: [
@@ -197,8 +213,13 @@ void main() {
                   ),
                   '2026-03-01',
                 ),
-                throwsA(isA<CycleException>().having((e) => e.message, 'message',
-                    ((step['result']! as Map)['error']))),
+                throwsA(
+                  isA<CycleException>().having(
+                    (e) => e.message,
+                    'message',
+                    ((step['result']! as Map)['error']),
+                  ),
+                ),
               );
             default:
               fail('unknown op $op');
