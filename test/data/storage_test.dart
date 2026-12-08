@@ -32,6 +32,13 @@ void main() {
       expect(store.values[storageKey], raw, reason: 'loading never rewrites the data');
     });
 
+    test('a failed safety-copy write does not stop valid data from loading', () async {
+      final store = MemoryStore({storageKey: '{"income":1}'})..failWrites = true;
+      final result = await loadState(store);
+      expect(result, isA<Loaded>());
+      expect(store.values[storageKey], '{"income":1}');
+    });
+
     test('an existing backup key is never overwritten', () async {
       final store = MemoryStore({storageKey: '{"income":1}', preMigrationBackupKey: 'original'});
       await loadState(store);
