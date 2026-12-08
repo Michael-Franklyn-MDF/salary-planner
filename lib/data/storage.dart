@@ -98,10 +98,15 @@ Future<LoadResult> loadState(KeyValueStore store) async {
   }
   if (raw == null) return const Loaded(AppState());
 
+  // The safety copy is best-effort: a full disk must not stop valid data
+  // from loading.
   try {
     if (store.read(preMigrationBackupKey) == null) {
       await store.write(preMigrationBackupKey, raw);
     }
+  } catch (_) {}
+
+  try {
     final parsed = jsonDecode(raw);
     if (parsed is! Map) throw const FormatException('Saved data must contain a JSON object');
     return Loaded(migrateState(parsed));

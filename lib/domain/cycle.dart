@@ -165,6 +165,16 @@ void _stableSortByDate(List<Bill> bills) {
   }
 }
 
+void _validateSetup(CycleSetup setup, String date) {
+  if (!isValidDateString(setup.nextPayday) ||
+      setup.nextPayday.compareTo(date) <= 0 ||
+      !setup.balance.isFinite ||
+      !setup.expectedIncome.isFinite ||
+      setup.expectedIncome < 0) {
+    throw const CycleException('Choose a future payday and valid amounts.');
+  }
+}
+
 /// Settings for starting (or editing) a pay cycle.
 final class CycleSetup {
   const CycleSetup({
@@ -184,13 +194,7 @@ final class CycleSetup {
 /// Starts a cycle today with [setup]. Existing spending is treated as already
 /// reflected in the balance. Bills overdue from a previous cycle carry over.
 AppState configureCycle(AppState state, CycleSetup setup, String date) {
-  if (!isValidDateString(setup.nextPayday) ||
-      setup.nextPayday.compareTo(date) <= 0 ||
-      !setup.balance.isFinite ||
-      !setup.expectedIncome.isFinite ||
-      setup.expectedIncome < 0) {
-    throw const CycleException('Choose a future payday and valid amounts.');
-  }
+  _validateSetup(setup, date);
   final previous = state.cycle;
   return state.copyWith(
     cycle: () => PayCycle(
@@ -286,13 +290,7 @@ AppState rollover(AppState state, double received, String date) {
 AppState updateCycle(AppState state, CycleSetup setup, String date) {
   final cycle = state.cycle;
   if (cycle == null) return configureCycle(state, setup, date);
-  if (!isValidDateString(setup.nextPayday) ||
-      setup.nextPayday.compareTo(date) <= 0 ||
-      !setup.balance.isFinite ||
-      !setup.expectedIncome.isFinite ||
-      setup.expectedIncome < 0) {
-    throw const CycleException('Choose a future payday and valid amounts.');
-  }
+  _validateSetup(setup, date);
   final current = allowance(state, date).balance;
   return state.copyWith(
     cycle: () => cycle.copyWith(
